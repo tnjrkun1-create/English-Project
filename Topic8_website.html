@@ -1,0 +1,2301 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Topic 8 — Workforce Evolution | Bili-Inspired Editorial Research Hub</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@200;300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Space Grotesk', 'Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: {
+              DEFAULT: '#0B0908',
+              card: '#13100E',
+              elevated: '#1A1512',
+              border: 'rgba(255, 255, 255, 0.10)',
+            },
+            ember: {
+              DEFAULT: '#F25C19',
+              mid: '#C84312',
+              bright: '#FF7A33',
+              amber: '#FFB074',
+              deep: '#8F2B08',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-obsidian: #0B0908;
+      --bg-card: #13100E;
+      --bg-elevated: #1A1512;
+      --ember: #F25C19;
+      --ember-mid: #C84312;
+      --ember-bright: #FF7A33;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #0B0908;
+      color: #FFFFFF;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Ambient Warm Radial Glows Between Sections (Matched to Bili Reference) */
+    .ambient-glow-left {
+      background: radial-gradient(circle, rgba(242, 92, 25, 0.16) 0%, rgba(200, 67, 18, 0.06) 45%, transparent 72%);
+    }
+    .ambient-glow-right {
+      background: radial-gradient(circle, rgba(242, 92, 25, 0.18) 0%, rgba(200, 67, 18, 0.07) 45%, transparent 72%);
+    }
+    .ambient-glow-center {
+      background: radial-gradient(ellipse at center, rgba(242, 92, 25, 0.14) 0%, rgba(11, 9, 8, 0) 70%);
+    }
+
+    /* Bili Hero Container Gradient (#0B0908 -> #C84312 -> #F25C19) */
+    .bili-hero-surface {
+      border-radius: 28px;
+      background:
+        radial-gradient(circle at 72% 40%, rgba(255, 132, 56, 0.72) 0%, rgba(242, 92, 25, 0.52) 28%, rgba(200, 67, 18, 0.28) 52%, rgba(11, 9, 8, 0) 76%),
+        linear-gradient(108deg, #0B0908 0%, #0E0B09 34%, #571D08 58%, #C84312 80%, #F25C19 100%);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      box-shadow: 0 32px 80px -20px rgba(0, 0, 0, 0.85), 0 0 90px -30px rgba(242, 92, 25, 0.25);
+    }
+
+    /* Computer.jpg Smooth Radial Vignette & Warm Amber Blend in Hero */
+    .hero-artwork-layer {
+      mask-image: radial-gradient(ellipse 68% 76% at 62% 48%, rgba(0, 0, 0, 0.92) 25%, rgba(0, 0, 0, 0.45) 58%, transparent 82%);
+      -webkit-mask-image: radial-gradient(ellipse 68% 76% at 62% 48%, rgba(0, 0, 0, 0.92) 25%, rgba(0, 0, 0, 0.45) 58%, transparent 82%);
+    }
+
+    /* Top-Right Floating Burnt-Orange Glass Card (Matched to Bili Hero Top-Right Card) */
+    .bili-floating-accent {
+      background: linear-gradient(155deg, rgba(248, 108, 42, 0.88) 0%, rgba(226, 76, 18, 0.86) 100%);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 24px 50px -12px rgba(0, 0, 0, 0.48);
+    }
+
+    /* Bili Editorial Section Heading Typography */
+    .bili-heading-light {
+      font-family: 'Plus Jakarta Sans', 'Space Grotesk', sans-serif;
+      font-weight: 300;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      line-height: 1.06;
+      color: #FFFFFF;
+    }
+    .bili-heading-bold {
+      font-family: 'Plus Jakarta Sans', 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      line-height: 1.06;
+      color: #F25C19;
+    }
+
+    /* Bili Pill Section Kicker */
+    .bili-kicker-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #D4CCC4;
+    }
+
+    /* Obsidian Bento Cards */
+    .bento-dark {
+      background: linear-gradient(160deg, rgba(24, 19, 16, 0.94) 0%, rgba(15, 12, 10, 0.98) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 24px;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+    .bento-dark:hover {
+      transform: translateY(-3px);
+      border-color: rgba(242, 92, 25, 0.48);
+      box-shadow: 0 22px 48px -16px rgba(242, 92, 25, 0.20);
+    }
+
+    /* High-Contrast Crisp White Bento Card (Matched to Bili 350+ & UI/UX Cards) */
+    .bento-white {
+      background: #FFFFFF;
+      color: #0B0908;
+      border-radius: 24px;
+      box-shadow: 0 24px 54px -16px rgba(0, 0, 0, 0.65);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+    }
+    .bento-white:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 28px 60px -14px rgba(242, 92, 25, 0.25);
+    }
+
+    /* Vibrant Burnt-Orange Bento Card (Matched to Bili 400+ & Development Cards) */
+    .bento-orange {
+      background: linear-gradient(145deg, #F25C19 0%, #D9480F 58%, #A83207 100%);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 24px;
+      box-shadow: 0 24px 54px -16px rgba(242, 92, 25, 0.35);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+    }
+    .bento-orange:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 30px 64px -14px rgba(242, 92, 25, 0.50);
+    }
+
+    .bg-ember-pill {
+      background: linear-gradient(135deg, #F25C19 0%, #FF7633 100%);
+    }
+    .bg-ember-pill:hover {
+      background: linear-gradient(135deg, #FF6824 0%, #FF884D 100%);
+      box-shadow: 0 10px 26px -6px rgba(242, 92, 25, 0.55);
+    }
+
+    /* Portrait Card Bottom Vignette */
+    .portrait-gradient {
+      background: linear-gradient(
+        180deg,
+        rgba(11, 9, 8, 0.06) 0%,
+        rgba(11, 9, 8, 0.28) 50%,
+        rgba(11, 9, 8, 0.96) 100%
+      );
+    }
+
+    /* Floating Sticky Navbar State on Scroll */
+    .floating-nav-stuck {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 50;
+      background: rgba(15, 12, 10, 0.88);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(242, 92, 25, 0.28);
+      box-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.78);
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0B0908;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2C2420;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #F25C19;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+  </style>
+</head>
+<body class="bg-[#0B0908] text-white antialiased selection:bg-[#F25C19] selection:text-white">
+
+  <!-- =====================================================================
+       1. BILI-STYLE TOP HERO SECTION (HEADER + ROUNDED DARK-TO-ORANGE CARD)
+  ====================================================================== -->
+  <header id="home" class="relative pt-4 pb-8 sm:pt-6 sm:pb-10">
+    <div class="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
+
+      <!-- Main Rounded Dark-to-Burnt-Orange Hero Container -->
+      <div class="bili-hero-surface relative overflow-hidden px-5 pt-5 pb-7 sm:px-9 sm:pt-6 sm:pb-10 lg:px-12 lg:pt-7 lg:pb-11">
+
+        <!-- Layered Computer.jpg Blended Smoothly into Warm Orange Glow -->
+        <div class="hero-artwork-layer pointer-events-none absolute inset-y-0 right-[8%] hidden w-[56%] md:block lg:right-[12%] lg:w-[50%]">
+          <img
+            src="Computer.jpg"
+            alt="Workforce Digital Transformation Visual"
+            class="h-full w-full object-cover object-center opacity-55 mix-blend-luminosity contrast-125"
+          />
+          <div class="absolute inset-0 bg-gradient-to-r from-[#0B0908] via-transparent to-[#F25C19]/50"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-[#0B0908]/90 via-transparent to-[#0B0908]/35"></div>
+        </div>
+
+        <!-- Subtle Ambient Highlight Orb -->
+        <div class="pointer-events-none absolute top-1/3 right-1/4 h-96 w-96 -translate-y-1/2 rounded-full bg-[#FF8B3D]/25 blur-[120px]"></div>
+
+        <!-- TOP NAVIGATION BAR (Matched 100% to Bili. Top Bar) -->
+        <nav aria-label="Primary Navigation" class="relative z-30 flex items-center justify-between gap-4">
+
+          <!-- Left: Clean Bold White Geometric "Topic 8" Wordmark with Subtle Orange Dot -->
+          <a href="#home" class="group inline-flex items-baseline gap-0.5 focus:outline-none">
+            <span class="font-display text-2xl font-bold tracking-tight text-white sm:text-[26px]">
+              Topic 8
+            </span>
+            <span class="inline-block h-1.5 w-1.5 rounded-full bg-[#F25C19] transition-transform duration-300 group-hover:scale-150"></span>
+          </a>
+
+          <!-- Center: Single Floating Dark Translucent Pill Navbar -->
+          <div id="floatingPillNav" class="flex flex-wrap items-center justify-center gap-1 rounded-full border border-white/12 bg-[#14100E]/80 px-2 py-1.5 backdrop-blur-xl shadow-lg transition-all duration-300">
+            <a href="#home" data-navlink="home"
+               class="nav-link rounded-full bg-white px-4 py-1.5 text-xs font-semibold text-[#0B0908] shadow-sm transition">
+              Home
+            </a>
+            <a href="#plan-section" data-navlink="plan-section"
+               class="nav-link rounded-full px-4 py-1.5 text-xs font-medium text-white/80 hover:bg-white/10 hover:text-white transition">
+              3-Part Plan
+            </a>
+            <a href="#breakdown-section" data-navlink="breakdown-section"
+               class="nav-link rounded-full px-4 py-1.5 text-xs font-medium text-white/80 hover:bg-white/10 hover:text-white transition">
+              Deep Dive
+            </a>
+            <a href="#synthesis-section" data-navlink="synthesis-section"
+               class="nav-link rounded-full px-4 py-1.5 text-xs font-medium text-white/80 hover:bg-white/10 hover:text-white transition">
+              Core Synthesis
+            </a>
+            <a href="#vault-section" data-navlink="vault-section"
+               class="nav-link rounded-full px-4 py-1.5 text-xs font-medium text-white/80 hover:bg-white/10 hover:text-white transition">
+              21 PDF Vault
+            </a>
+            <a href="#deliverables-section" data-navlink="deliverables-section"
+               class="nav-link rounded-full px-4 py-1.5 text-xs font-medium text-white/80 hover:bg-white/10 hover:text-white transition">
+              Deliverables
+            </a>
+          </div>
+
+          <!-- Right: Quick Search Circle + Vibrant Orange Pill Button ("Open Drive ↗") -->
+          <div class="flex items-center gap-2.5">
+            <button id="navSearchBtn" type="button" title="Search 21 Academic Sources"
+                    class="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white backdrop-blur-md transition hover:border-white/40 hover:bg-white/20">
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="7" />
+                <path stroke-linecap="round" d="M20 20l-3.5-3.5" />
+              </svg>
+            </button>
+
+            <a href="https://drive.google.com/drive/folders/1kvAzQ_aC3FmRxItoOIV3Q2RCTECpE1ME" target="_blank" rel="noopener noreferrer"
+               class="bg-ember-pill group inline-flex items-center gap-3 rounded-full pl-5 pr-1.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-white shadow-lg transition">
+              <span>Open Drive</span>
+              <span class="flex h-7 w-7 items-center justify-center rounded-full bg-white text-xs font-extrabold text-[#F25C19] transition-transform duration-300 group-hover:rotate-45">
+                ↗
+              </span>
+            </a>
+          </div>
+        </nav>
+
+        <!-- HERO MAIN GRID (Left Monumental Display + Top-Right Floating Orange Card) -->
+        <div class="relative z-20 mt-10 grid grid-cols-1 items-start gap-8 lg:mt-14 lg:grid-cols-12">
+
+          <!-- Left 8 Columns: Small Uppercase Pill Tag + Monumental Display Heading -->
+          <div class="lg:col-span-8 animate-fade-up">
+            <div class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/45 px-3.5 py-1.5 backdrop-blur-md">
+              <span class="h-1.5 w-1.5 rounded-full bg-[#F25C19]"></span>
+              <span class="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-white/85">
+                TOPIC 8 • HUMAN CAPITAL RESEARCH
+              </span>
+            </div>
+
+            <h1 class="mt-5 font-display text-4xl font-normal uppercase leading-[0.98] tracking-[-0.03em] text-white sm:text-6xl lg:text-[74px]">
+              <span class="block font-light text-white">WORKFORCE</span>
+              <span class="block font-semibold text-white">EVOLUTION</span>
+            </h1>
+
+            <div class="mt-4 flex flex-wrap items-center gap-3">
+              <p class="max-w-xl font-display text-base font-medium uppercase tracking-[0.04em] text-white/95 sm:text-xl">
+                IS TECHNOLOGY ADVANCING FASTER THAN OUR SKILLS?
+              </p>
+              <span class="rounded-lg border border-white/20 bg-white/10 px-2.5 py-1 font-mono text-[9px] font-bold uppercase tracking-widest text-white backdrop-blur-md">
+                FSJES AÏN CHOCK • MASTER MAC
+              </span>
+            </div>
+          </div>
+
+          <!-- Right 4 Columns: Top-Right Floating Burnt-Orange Glass Card (Matched to Bili Hero Card) -->
+          <div class="lg:col-span-4 lg:flex lg:justify-end">
+            <div class="bili-floating-accent w-full max-w-[320px] rounded-[22px] p-4 sm:p-5">
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-white/95">
+                  <span class="h-1.5 w-1.5 rounded-full bg-white"></span>
+                  <span>PROBLÉMATIQUE</span>
+                </span>
+                <span class="rounded-full bg-black/25 px-2.5 py-0.5 font-mono text-[9px] font-bold text-white">
+                  15 MIN DEFENSE
+                </span>
+              </div>
+
+              <div class="mt-3 rounded-xl bg-black/20 p-3.5 backdrop-blur-sm">
+                <p class="text-xs font-semibold leading-relaxed text-white sm:text-[13px]">
+                  “To what extent can reskilling and upskilling enable employees and organizations to keep pace with technological change?”
+                </p>
+              </div>
+
+              <a href="#plan-section"
+                 class="group mt-3.5 flex w-full items-center justify-between rounded-full bg-white pl-4 pr-1.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.1em] text-[#0B0908] shadow-md transition hover:bg-white/95">
+                <span>Explore 3-Part Plan</span>
+                <span class="flex h-7 w-7 items-center justify-center rounded-full bg-[#F25C19] text-xs font-bold text-white transition-transform duration-300 group-hover:translate-x-0.5">
+                  →
+                </span>
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- HERO BOTTOM ROW (Bottom-Left Bento Metrics 21 & 03 + Clean Synthesis Description) -->
+        <div class="relative z-20 mt-10 flex flex-col justify-between gap-6 lg:mt-20 lg:flex-row lg:items-end">
+
+          <!-- Bottom-Left: Two Side-by-Side Bento Metric Boxes (21 & 03, matched to 500+ & 98%) -->
+          <div class="grid w-full grid-cols-2 gap-3.5 sm:max-w-[380px]">
+            <!-- White Bento Metric Card: 21 -->
+            <a href="#vault-section" class="group rounded-[20px] bg-white p-5 text-[#0B0908] shadow-xl transition hover:-translate-y-1">
+              <span class="block font-display text-3xl font-bold tracking-tight text-[#0B0908] sm:text-4xl">
+                21
+              </span>
+              <span class="mt-2 block text-[11px] font-medium leading-snug text-[#4A433D] group-hover:text-[#F25C19] transition">
+                Academic Sources &amp; OECD Data
+              </span>
+            </a>
+
+            <!-- Dark Frosted Glass Bento Metric Card: 03 -->
+            <a href="#pillars-section" class="group rounded-[20px] border border-white/15 bg-white/10 p-5 text-white backdrop-blur-xl shadow-xl transition hover:-translate-y-1 hover:border-white/30">
+              <span class="block font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
+                03
+              </span>
+              <span class="mt-2 block text-[11px] font-medium leading-snug text-white/80 group-hover:text-white transition">
+                Research Pillars &amp; Speakers
+              </span>
+            </a>
+          </div>
+
+          <!-- Bottom-Right: Clean Problématique Synthesis -->
+          <div class="max-w-md lg:text-right">
+            <p class="text-xs leading-relaxed text-white/85 sm:text-[13px]">
+              An empirical and strategic investigation by <strong class="font-semibold text-white">Aymen, Houssam &amp; Douae</strong> examining how digital literacy, lifelong capability renewal, and skills-based HR architectures bridge the widening gap between rapid AI automation and human adaptability.
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- BOTTOM PARTNER / CORE RESEARCH THEMES STRIP (Matched to zikzak / genesis / ba-z / northway / orbital / lumen strip) -->
+      <div class="mt-6 flex flex-col justify-between gap-4 border-b border-white/10 px-2 pb-6 lg:flex-row lg:items-center">
+        <p class="text-[11px] leading-snug text-[#8F8780] lg:max-w-[180px]">
+          Core research pillars &amp; human capital themes
+        </p>
+        <div class="grid flex-1 grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6 lg:gap-6">
+          <a href="#detail-part1" class="group flex items-center justify-center gap-2 py-1 text-center font-display text-sm font-semibold tracking-tight text-white/75 transition hover:text-[#F25C19] sm:text-base">
+            <span class="h-1.5 w-1.5 rounded-full bg-[#F25C19]/60 group-hover:bg-[#F25C19]"></span>
+            <span>Digital Skills</span>
+          </a>
+          <a href="#vault-section" class="group flex items-center justify-center gap-2 py-1 text-center font-display text-sm font-semibold tracking-tight text-white/75 transition hover:text-[#F25C19] sm:text-base">
+            <span class="h-1.5 w-1.5 rounded-full bg-[#F25C19]/60 group-hover:bg-[#F25C19]"></span>
+            <span>AI Literacy</span>
+          </a>
+          <a href="#detail-part2" class="group flex items-center justify-center gap-2 py-1 text-center font-display text-sm font-semibold tracking-tight text-white/75 transition hover:text-[#F25C19] sm:text-base">
+            <span class="h-1.5 w-1.5 rounded-full bg-[#F25C19]/60 group-hover:bg-[#F25C19]"></span>
+            <span>Reskilling</span>
+          </a>
+          <a href="#detail-part2" class="group flex items-center justify-center gap-2 py-1 text-center font-display text-sm font-semibold tracking-tight text-white/75 transition hover:text-[#F25C19] sm:text-base">
+            <span class="h-1.5 w-1.5 rounded-full bg-[#F25C19]/60 group-hover:bg-[#F25C19]"></span>
+            <span>Upskilling</span>
+          </a>
+          <a href="#breakdown-section" class="group flex items-center justify-center gap-2 py-1 text-center font-display text-sm font-semibold tracking-tight text-white/75 transition hover:text-[#F25C19] sm:text-base">
+            <span class="h-1.5 w-1.5 rounded-full bg-[#F25C19]/60 group-hover:bg-[#F25C19]"></span>
+            <span>Technostress</span>
+          </a>
+          <a href="#detail-part3" class="group flex items-center justify-center gap-2 py-1 text-center font-display text-sm font-semibold tracking-tight text-white/75 transition hover:text-[#F25C19] sm:text-base">
+            <span class="h-1.5 w-1.5 rounded-full bg-[#F25C19]/60 group-hover:bg-[#F25C19]"></span>
+            <span>HR Transformation</span>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       2. EDITORIAL SECTION — SPEAKER PORTRAITS & BENTO GRID + 3-PART PLAN
+       (100% Matched to Bili "WE BUILD BRANDS THAT GROW AND STAND OUT" Bento)
+  ====================================================================== -->
+  <section id="pillars-section" class="relative py-14 sm:py-20">
+    <!-- Subtle Warm Burnt-Orange Ambient Glow -->
+    <div class="ambient-glow-left pointer-events-none absolute -left-32 top-1/4 h-[520px] w-[520px] rounded-full blur-3xl"></div>
+    <div class="ambient-glow-right pointer-events-none absolute -right-32 bottom-10 h-[480px] w-[480px] rounded-full blur-3xl"></div>
+
+    <div class="relative z-10 mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
+
+      <!-- Bili Section Header: Small Pill Tag Left + Two-Line Light/Orange Heading Right -->
+      <div class="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
+        <div class="lg:col-span-4">
+          <span class="bili-kicker-pill">
+            <span class="h-1.5 w-1.5 rounded-full bg-[#F25C19]"></span>
+            <span>RESEARCH ARCHITECTURE</span>
+          </span>
+        </div>
+
+        <div class="lg:col-span-8">
+          <h2 class="text-3xl sm:text-5xl lg:text-[54px]">
+            <span class="bili-heading-light block">THREE SPEAKERS DRIVING</span>
+            <span class="bili-heading-bold block">WORKFORCE ADAPTATION</span>
+          </h2>
+          <p class="mt-5 max-w-2xl text-sm leading-relaxed text-[#D4CCC4] sm:text-base">
+            We examine the human and organizational side of technological disruption — from diagnosing workplace digital skill gaps to building continuous reskilling pathways and agile HR systems.
+          </p>
+        </div>
+      </div>
+
+      <!-- BENTO GRID: 3 Speaker Portraits + High-Contrast White (879) & Burnt-Orange (54.4%) Summary Cards -->
+      <div class="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-12">
+
+        <!-- Left 7 Columns: 3 Rounded Dark Speaker Portrait Cards -->
+        <div class="grid grid-cols-1 gap-5 sm:grid-cols-3 lg:col-span-7">
+
+          <!-- Speaker 1: AYMEN -->
+          <button type="button" data-portrait="part1"
+                  class="portrait-card group relative h-[390px] w-full overflow-hidden rounded-[24px] border border-white/12 bg-[#13100E] text-left shadow-2xl transition-all duration-300 hover:-translate-y-1.5 hover:border-[#F25C19]/60 focus:outline-none">
+            <img
+              src="image_fc001e.jpg"
+              alt="Aymen — Part 1: Digital Skills & Competency Gap"
+              class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+            />
+            <div class="portrait-gradient absolute inset-0"></div>
+            <div class="relative z-10 flex h-full flex-col justify-between p-5">
+              <div class="flex items-center justify-between">
+                <span class="rounded-full border border-white/15 bg-black/70 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-white backdrop-blur-md">
+                  Part 1
+                </span>
+                <span class="flex h-7 w-7 items-center justify-center rounded-full bg-white/15 text-xs text-white backdrop-blur-md transition group-hover:bg-[#F25C19]">
+                  ↗
+                </span>
+              </div>
+              <div>
+                <span class="font-mono text-[10px] font-semibold uppercase tracking-widest text-[#FF7A33]">
+                  01 • DIAGNOSTIC
+                </span>
+                <h3 class="mt-0.5 font-display text-xl font-bold uppercase tracking-wide text-white">
+                  AYMEN
+                </h3>
+                <p class="mt-1 text-xs leading-snug text-[#D4CCC4]">
+                  Digital Skills &amp; Competency Gap
+                </p>
+              </div>
+            </div>
+            <span class="portrait-bar absolute bottom-0 left-0 right-0 h-[3px] bg-[#F25C19] transition-opacity"></span>
+          </button>
+
+          <!-- Speaker 2: HOUSSAM -->
+          <button type="button" data-portrait="part2"
+                  class="portrait-card group relative h-[390px] w-full overflow-hidden rounded-[24px] border border-[#F25C19]/45 bg-[#13100E] text-left shadow-2xl transition-all duration-300 hover:-translate-y-1.5 hover:border-[#F25C19] focus:outline-none">
+            <img
+              src="image_fc51e3.jpg"
+              alt="Houssam — Part 2: Reskilling, Upskilling & Barriers"
+              class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+            />
+            <div class="portrait-gradient absolute inset-0"></div>
+            <div class="relative z-10 flex h-full flex-col justify-between p-5">
+              <div class="flex items-center justify-between">
+                <span class="rounded-full bg-[#F25C19] px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-white shadow-md">
+                  Part 2
+                </span>
+                <span class="flex h-7 w-7 items-center justify-center rounded-full bg-white/15 text-xs text-white backdrop-blur-md transition group-hover:bg-[#F25C19]">
+                  ↗
+                </span>
+              </div>
+              <div>
+                <span class="font-mono text-[10px] font-semibold uppercase tracking-widest text-[#FFB074]">
+                  02 • CAPABILITY RENEWAL
+                </span>
+                <h3 class="mt-0.5 font-display text-xl font-bold uppercase tracking-wide text-white">
+                  HOUSSAM
+                </h3>
+                <p class="mt-1 text-xs leading-snug text-[#D4CCC4]">
+                  Reskilling, Upskilling &amp; Barriers
+                </p>
+              </div>
+            </div>
+            <span class="portrait-bar absolute bottom-0 left-0 right-0 h-[3px] bg-[#F25C19] opacity-0 group-hover:opacity-100 transition-opacity"></span>
+          </button>
+
+          <!-- Speaker 3: DOUAE -->
+          <button type="button" data-portrait="part3"
+                  class="portrait-card group relative h-[390px] w-full overflow-hidden rounded-[24px] border border-white/12 bg-[#13100E] text-left shadow-2xl transition-all duration-300 hover:-translate-y-1.5 hover:border-[#F25C19]/60 focus:outline-none">
+            <img
+              src="image_fc5240.jpg"
+              alt="Douae — Part 3: Workforce & HR Transformation"
+              class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+            />
+            <div class="portrait-gradient absolute inset-0"></div>
+            <div class="relative z-10 flex h-full flex-col justify-between p-5">
+              <div class="flex items-center justify-between">
+                <span class="rounded-full border border-white/15 bg-black/70 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-white backdrop-blur-md">
+                  Part 3
+                </span>
+                <span class="flex h-7 w-7 items-center justify-center rounded-full bg-white/15 text-xs text-white backdrop-blur-md transition group-hover:bg-[#F25C19]">
+                  ↗
+                </span>
+              </div>
+              <div>
+                <span class="font-mono text-[10px] font-semibold uppercase tracking-widest text-[#FF7A33]">
+                  03 • ORGANIZATIONAL DESIGN
+                </span>
+                <h3 class="mt-0.5 font-display text-xl font-bold uppercase tracking-wide text-white">
+                  DOUAE
+                </h3>
+                <p class="mt-1 text-xs leading-snug text-[#D4CCC4]">
+                  Workforce &amp; HR Transformation
+                </p>
+              </div>
+            </div>
+            <span class="portrait-bar absolute bottom-0 left-0 right-0 h-[3px] bg-[#F25C19] opacity-0 group-hover:opacity-100 transition-opacity"></span>
+          </button>
+
+        </div>
+
+        <!-- Right 5 Columns: Crisp White Bento Card + Vibrant Orange Bento Card (Matched to Bili 350+ & 400+ Cards) -->
+        <div class="flex flex-col justify-between gap-5 lg:col-span-5">
+
+          <!-- Crisp White Summary Bento Card (#FFFFFF) -->
+          <div class="bento-white flex flex-1 flex-col justify-between p-6 sm:p-7">
+            <div>
+              <div class="flex items-baseline justify-between gap-3">
+                <span class="font-display text-4xl font-bold tracking-tight text-[#0B0908] sm:text-5xl">
+                  879+
+                </span>
+                <span class="rounded-full bg-[#0B0908]/8 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-[#0B0908]">
+                  OECD AI INDEX
+                </span>
+              </div>
+              <p class="mt-2 text-xs leading-relaxed text-[#4A433D] sm:text-[13px]">
+                O*NET occupations benchmarked alongside WEF 2025 enterprise data (94% AI/Big Data exposure vs. 63% active reskilling).
+              </p>
+            </div>
+
+            <div class="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-black/10 pt-4">
+              <div class="flex items-center gap-3 font-display text-xs font-bold text-[#0B0908]/75">
+                <span>OECD</span>
+                <span>•</span>
+                <span>WEF 2025</span>
+                <span>•</span>
+                <span>UNDP</span>
+              </div>
+              <a href="#plan-section"
+                 class="bg-ember-pill group inline-flex items-center gap-2.5 rounded-full pl-4 pr-1 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-white transition">
+                <span>View Plan</span>
+                <span class="flex h-6 w-6 items-center justify-center rounded-full bg-white text-[11px] font-bold text-[#F25C19] transition-transform group-hover:translate-x-0.5">
+                  →
+                </span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Vibrant Burnt-Orange Summary Bento Card (#F25C19) -->
+          <div class="bento-orange relative overflow-hidden p-6 sm:p-7">
+            <div class="pointer-events-none absolute -right-10 -top-10 h-36 w-36 rounded-full bg-white/15 blur-2xl"></div>
+            <div class="relative z-10">
+              <div class="flex items-baseline justify-between gap-3">
+                <span class="font-display text-4xl font-bold tracking-tight text-white sm:text-5xl">
+                  54.4%
+                </span>
+                <span class="rounded-full bg-black/25 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-white">
+                  KOUROUKLA ET AL. (2026)
+                </span>
+              </div>
+              <p class="mt-2 text-xs leading-relaxed text-white/90 sm:text-[13px]">
+                Of organizational resilience gained from change capability is directly mediated through structured digital upskilling and mature HR governance.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- =================================================================
+           DETAILED 3-PART PLAN (Interactive Filterable Bento Cards)
+      ================================================================== -->
+      <div id="plan-section" class="mt-20 pt-4">
+        <div class="flex flex-col justify-between gap-5 border-b border-white/10 pb-6 lg:flex-row lg:items-end">
+          <div>
+            <span class="bili-kicker-pill">
+              <span class="h-1.5 w-1.5 rounded-full bg-[#F25C19]"></span>
+              <span>SEMINAR PRESENTATION ARCHITECTURE</span>
+            </span>
+            <h3 class="mt-3 text-2xl sm:text-4xl">
+              <span class="bili-heading-light">DETAILED </span>
+              <span class="bili-heading-bold">3-PART PLAN</span>
+            </h3>
+          </div>
+
+          <!-- Interactive Filter Pills -->
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-planfilter="all"
+                    class="plan-pill rounded-full bg-white px-4 py-2 text-[11px] font-bold uppercase tracking-wider text-[#0B0908] shadow-sm transition">
+              All Parts
+            </button>
+            <button type="button" data-planfilter="part1"
+                    class="plan-pill rounded-full border border-white/12 bg-[#13100E] px-4 py-2 text-[11px] font-semibold uppercase tracking-wider text-white/80 hover:border-[#F25C19] hover:text-white transition">
+              Part 1: Aymen
+            </button>
+            <button type="button" data-planfilter="part2"
+                    class="plan-pill rounded-full border border-white/12 bg-[#13100E] px-4 py-2 text-[11px] font-semibold uppercase tracking-wider text-white/80 hover:border-[#F25C19] hover:text-white transition">
+              Part 2: Houssam
+            </button>
+            <button type="button" data-planfilter="part3"
+                    class="plan-pill rounded-full border border-white/12 bg-[#13100E] px-4 py-2 text-[11px] font-semibold uppercase tracking-wider text-white/80 hover:border-[#F25C19] hover:text-white transition">
+              Part 3: Douae
+            </button>
+          </div>
+        </div>
+
+        <!-- 3-Part Cards Grid -->
+        <div id="planCardsContainer" class="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-3">
+
+          <!-- Part 1: Digital Skills (Aymen) -->
+          <article id="detail-part1" data-plancard="part1"
+                   class="bento-dark flex flex-col justify-between p-6 sm:p-7">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="rounded-full border border-[#F25C19]/35 bg-[#F25C19]/15 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#FF7A33]">
+                  Part 1 • AYMEN
+                </span>
+                <span class="font-display text-sm font-bold text-white/40">01</span>
+              </div>
+
+              <h4 class="mt-4 font-display text-2xl font-bold tracking-tight text-white">
+                Digital Skills
+              </h4>
+              <p class="mt-1 text-xs font-medium uppercase tracking-wider text-[#F25C19]">
+                Understanding the changing skills landscape
+              </p>
+
+              <!-- Guiding Question -->
+              <div class="mt-4 rounded-2xl border border-white/10 bg-[#0B0908]/90 p-4">
+                <span class="block font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#8F8780]">
+                  Guiding Question
+                </span>
+                <p class="mt-1 text-sm font-semibold text-white">
+                  “What skills are needed in the digital workplace?”
+                </p>
+              </div>
+
+              <!-- Sub-Points -->
+              <ul class="mt-5 space-y-2.5 text-xs leading-relaxed text-[#D4CCC4] sm:text-[13px]">
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#F25C19]"></span>
+                  <span><strong class="text-white">What are digital skills:</strong> Core literacy to evaluate, navigate, and create value using digital and artificial intelligence systems.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#F25C19]"></span>
+                  <span><strong class="text-white">Categories:</strong> Foundational digital fluency, specialized technical analytics, and transversal cognitive capabilities.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#F25C19]"></span>
+                  <span><strong class="text-white">Technical skills vs. human skills:</strong> Complementarity between algorithmic automation and uniquely human critical judgment.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#F25C19]"></span>
+                  <span><strong class="text-white">Digital skills gap:</strong> Rapid technological acceleration outpacing legacy workplace competencies across sectors.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#F25C19]"></span>
+                  <span><strong class="text-white">Evidence and statistics:</strong> Empirical occupational exposure benchmarks and frontline digital literacy diagnostics.</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Synthesis Question -->
+            <div class="mt-6 border-t border-white/10 pt-4">
+              <span class="block font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#FF7A33]">
+                Synthesis Question
+              </span>
+              <p class="mt-1 font-display text-sm font-bold text-white">
+                “Which skills are becoming necessary and why?”
+              </p>
+            </div>
+          </article>
+
+          <!-- Part 2: Reskilling and Upskilling (Houssam) -->
+          <article id="detail-part2" data-plancard="part2"
+                   class="bento-dark flex flex-col justify-between border-[#F25C19]/45 p-6 sm:p-7 shadow-xl">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="rounded-full bg-[#F25C19] px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-white">
+                  Part 2 • HOUSSAM
+                </span>
+                <span class="font-display text-sm font-bold text-[#F25C19]">02</span>
+              </div>
+
+              <h4 class="mt-4 font-display text-2xl font-bold tracking-tight text-white">
+                Reskilling &amp; Upskilling
+              </h4>
+              <p class="mt-1 text-xs font-medium uppercase tracking-wider text-[#FFB074]">
+                Developing human capabilities
+              </p>
+
+              <!-- Guiding Question -->
+              <div class="mt-4 rounded-2xl border border-[#F25C19]/25 bg-[#0B0908]/90 p-4">
+                <span class="block font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#8F8780]">
+                  Guiding Question
+                </span>
+                <p class="mt-1 text-sm font-semibold text-white">
+                  “How can employees acquire the skills they need?”
+                </p>
+              </div>
+
+              <!-- Sub-Points -->
+              <ul class="mt-5 space-y-2.5 text-xs leading-relaxed text-[#D4CCC4] sm:text-[13px]">
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#F25C19]"></span>
+                  <span><strong class="text-white">Definition of Reskilling &amp; Upskilling:</strong> Deepening proficiency within a current role versus transitioning employees into new roles.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#F25C19]"></span>
+                  <span><strong class="text-white">Continuous learning and lifelong learning:</strong> Replacing one-time training events with ongoing capability renewal across entire careers.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#F25C19]"></span>
+                  <span><strong class="text-white">Training and development strategies:</strong> Modular and practical learning pathways embedded directly inside modern digital workplaces.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#F25C19]"></span>
+                  <span><strong class="text-white">Learning methods and programmes:</strong> Experiential sandboxes, sequenced micro-wins, and peer coaching that build user confidence.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#F25C19]"></span>
+                  <span><strong class="text-white">Challenges and barriers:</strong> Overcoming digital overload, complexity, and job insecurity through strong psychological safety.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#F25C19]"></span>
+                  <span><strong class="text-white">Evidence and statistics:</strong> Empirical evidence linking structured capability building and wellbeing to successful adaptation.</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Synthesis Question -->
+            <div class="mt-6 border-t border-white/10 pt-4">
+              <span class="block font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#FFB074]">
+                Synthesis Question
+              </span>
+              <p class="mt-1 font-display text-sm font-bold text-white">
+                “How can employees develop the required competencies?”
+              </p>
+            </div>
+          </article>
+
+          <!-- Part 3: Workforce Transformation (Douae) -->
+          <article id="detail-part3" data-plancard="part3"
+                   class="bento-dark flex flex-col justify-between p-6 sm:p-7">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="rounded-full border border-[#F25C19]/35 bg-[#F25C19]/15 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#FF7A33]">
+                  Part 3 • DOUAE
+                </span>
+                <span class="font-display text-sm font-bold text-white/40">03</span>
+              </div>
+
+              <h4 class="mt-4 font-display text-2xl font-bold tracking-tight text-white">
+                Workforce Transformation
+              </h4>
+              <p class="mt-1 text-xs font-medium uppercase tracking-wider text-[#F25C19]">
+                The organizational response
+              </p>
+
+              <!-- Guiding Question -->
+              <div class="mt-4 rounded-2xl border border-white/10 bg-[#0B0908]/90 p-4">
+                <span class="block font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#8F8780]">
+                  Guiding Question
+                </span>
+                <p class="mt-1 text-sm font-semibold text-white">
+                  “What must organizations do to prepare their workforce?”
+                </p>
+              </div>
+
+              <!-- Sub-Points -->
+              <ul class="mt-5 space-y-2.5 text-xs leading-relaxed text-[#D4CCC4] sm:text-[13px]">
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#F25C19]"></span>
+                  <span><strong class="text-white">Definition:</strong> Systemic realignment of organizational routines, talent structures, and human capital.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#F25C19]"></span>
+                  <span><strong class="text-white">Skills-based workforce management:</strong> Shifting away from rigid job titles toward agile competency orchestration and mobility.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#F25C19]"></span>
+                  <span><strong class="text-white">Evolving role of HR:</strong> Maturing from administrative training support into a strategic resilience architect.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#F25C19]"></span>
+                  <span><strong class="text-white">Building a continuous learning culture:</strong> Anchoring daily learning behaviors through leadership coalitions and shared governance.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#F25C19]"></span>
+                  <span><strong class="text-white">Preparing for future workforce needs:</strong> Sensing, seizing, and transforming dynamic organizational capabilities for future shifts.</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Synthesis Question -->
+            <div class="mt-6 border-t border-white/10 pt-4">
+              <span class="block font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#FF7A33]">
+                Synthesis Question
+              </span>
+              <p class="mt-1 font-display text-sm font-bold text-white">
+                “What must organizations transform?”
+              </p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       3. EDITORIAL SECTION — SUB-POINT ANALYTICAL MATRIX (DEEP DIVE)
+  ====================================================================== -->
+  <section id="breakdown-section" class="relative py-14 sm:py-20">
+    <div class="ambient-glow-center pointer-events-none absolute inset-0"></div>
+
+    <div class="relative z-10 mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
+
+      <!-- Bili Section Header -->
+      <div class="flex flex-col justify-between gap-6 border-b border-white/10 pb-8 lg:flex-row lg:items-end">
+        <div>
+          <span class="bili-kicker-pill">
+            <span class="h-1.5 w-1.5 rounded-full bg-[#F25C19]"></span>
+            <span>SUB-POINT ANALYTICAL MATRIX</span>
+          </span>
+          <h2 class="mt-3 text-3xl sm:text-5xl">
+            <span class="bili-heading-light block">DEEP-DIVE EVIDENCE</span>
+            <span class="bili-heading-bold block">BY SPEAKER &amp; CONCEPT</span>
+          </h2>
+          <p class="mt-3 max-w-2xl text-xs leading-relaxed text-[#D4CCC4] sm:text-sm">
+            Inspect the conceptual mechanisms, empirical findings, and clickable Google Drive PDF references supporting every sub-point.
+          </p>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="flex flex-wrap gap-2">
+          <button type="button" data-parttab="all"
+                  class="part-tab-btn rounded-full bg-white px-4 py-2 text-[11px] font-bold uppercase tracking-wider text-[#0B0908] shadow-sm transition">
+            All 3 Parts
+          </button>
+          <button type="button" data-parttab="part1"
+                  class="part-tab-btn rounded-full border border-white/12 bg-[#13100E] px-4 py-2 text-[11px] font-semibold uppercase tracking-wider text-white/80 hover:border-[#F25C19] hover:text-white transition">
+            Part 1 • Aymen
+          </button>
+          <button type="button" data-parttab="part2"
+                  class="part-tab-btn rounded-full border border-white/12 bg-[#13100E] px-4 py-2 text-[11px] font-semibold uppercase tracking-wider text-white/80 hover:border-[#F25C19] hover:text-white transition">
+            Part 2 • Houssam
+          </button>
+          <button type="button" data-parttab="part3"
+                  class="part-tab-btn rounded-full border border-white/12 bg-[#13100E] px-4 py-2 text-[11px] font-semibold uppercase tracking-wider text-white/80 hover:border-[#F25C19] hover:text-white transition">
+            Part 3 • Douae
+          </button>
+        </div>
+      </div>
+
+      <!-- Dynamic Split Analytical Cards Container -->
+      <div id="analyticalContainer" class="mt-10 space-y-7"></div>
+
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       4. EDITORIAL SECTION — CORE SYNTHESIS & STRATEGIC ANSWERS
+       (100% Matched to Bili Bottom 3-Column Contrast Cards: White / Orange / White)
+  ====================================================================== -->
+  <section id="synthesis-section" class="relative py-14 sm:py-20">
+    <div class="ambient-glow-left pointer-events-none absolute -left-24 bottom-0 h-[460px] w-[460px] rounded-full blur-3xl"></div>
+
+    <div class="relative z-10 mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
+
+      <!-- Bili Section Header: Small Pill Tag Left + Two-Line Light/Orange Heading Right -->
+      <div class="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
+        <div class="lg:col-span-4">
+          <span class="bili-kicker-pill">
+            <span class="h-1.5 w-1.5 rounded-full bg-[#F25C19]"></span>
+            <span>CORE SYNTHESIS</span>
+          </span>
+        </div>
+
+        <div class="lg:col-span-8">
+          <h2 class="text-3xl sm:text-5xl lg:text-[54px]">
+            <span class="bili-heading-light block">HOW WE ANSWER</span>
+            <span class="bili-heading-bold block">TECHNOLOGICAL CHANGE</span>
+          </h2>
+        </div>
+      </div>
+
+      <!-- 3-Column Contrast Cards (Card 1 White, Card 2 Vibrant Burnt-Orange, Card 3 White) -->
+      <div class="mt-12 grid grid-cols-1 items-stretch gap-6 lg:grid-cols-3">
+
+        <!-- CARD 1 (AYMEN): Crisp White Card (#FFFFFF) with Circular Black Arrow Badge -->
+        <div class="bento-white flex flex-col justify-between p-7 sm:p-8">
+          <div>
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <span class="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#F25C19]">
+                  PART 01 • AYMEN'S SYNTHESIS
+                </span>
+                <h3 class="mt-2 font-display text-2xl font-bold leading-tight text-[#0B0908]">
+                  Necessary Skills &amp; Digital Fluency
+                </h3>
+              </div>
+              <a href="#detail-part1" title="Jump to Part 1"
+                 class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#0B0908] text-sm font-bold text-white transition-transform duration-300 hover:rotate-45">
+                ↗
+              </a>
+            </div>
+
+            <p class="mt-5 font-display text-sm font-bold leading-snug text-[#0B0908]">
+              “Which skills are becoming necessary and why?”
+            </p>
+
+            <p class="mt-3 text-xs leading-relaxed text-[#4A433D] sm:text-[13px]">
+              Hybrid capabilities combining <strong class="font-semibold text-[#0B0908]">technical digital fluency</strong> (AI literacy, data analytics, prompt governance) with <strong class="font-semibold text-[#0B0908]">irreplaceable human skills</strong> (critical judgment, ethical oversight, complex empathy), because AI automates routine execution while amplifying human decision-making.
+            </p>
+          </div>
+
+          <div class="mt-6 flex items-center justify-between border-t border-black/10 pt-4 font-mono text-[10px] font-bold uppercase tracking-wider text-[#0B0908]/70">
+            <span>Diagnostic Pillar</span>
+            <span>01 / 03</span>
+          </div>
+        </div>
+
+        <!-- CARD 2 (HOUSSAM): Vibrant Burnt-Orange Centerpiece Card (#F25C19) with Circular White Arrow Badge -->
+        <div class="bento-orange flex flex-col justify-between p-7 sm:p-8">
+          <div>
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <span class="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-white/90">
+                  PART 02 • HOUSSAM'S SYNTHESIS
+                </span>
+                <h3 class="mt-2 font-display text-2xl font-bold leading-tight text-white">
+                  Reskilling &amp; Competency Renewal
+                </h3>
+              </div>
+              <a href="#detail-part2" title="Jump to Part 2"
+                 class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-sm font-bold text-[#F25C19] shadow-md transition-transform duration-300 hover:rotate-45">
+                ↗
+              </a>
+            </div>
+
+            <p class="mt-5 font-display text-sm font-bold leading-snug text-white">
+              “How can employees develop the required competencies?”
+            </p>
+
+            <p class="mt-3 text-xs leading-relaxed text-white/95 sm:text-[13px]">
+              Through <strong class="font-bold text-white">continuous lifelong learning loops</strong>, modular role-specific pathways (upskilling for depth, reskilling for mobility), and <strong class="font-bold text-white">psychologically safe experiential programs</strong> (sandboxes, sequenced micro-wins, peer coaching) that turn techno-distress into constructive techno-eustress.
+            </p>
+          </div>
+
+          <div class="mt-6 flex items-center justify-between border-t border-white/20 pt-4 font-mono text-[10px] font-bold uppercase tracking-wider text-white/90">
+            <span>Capability Pillar</span>
+            <span>02 / 03</span>
+          </div>
+        </div>
+
+        <!-- CARD 3 (DOUAE): Crisp White Card (#FFFFFF) with Circular Black Arrow Badge -->
+        <div class="bento-white flex flex-col justify-between p-7 sm:p-8">
+          <div>
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <span class="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#F25C19]">
+                  PART 03 • DOUAE'S SYNTHESIS
+                </span>
+                <h3 class="mt-2 font-display text-2xl font-bold leading-tight text-[#0B0908]">
+                  Agile HR &amp; Learning Culture
+                </h3>
+              </div>
+              <a href="#detail-part3" title="Jump to Part 3"
+                 class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#0B0908] text-sm font-bold text-white transition-transform duration-300 hover:rotate-45">
+                ↗
+              </a>
+            </div>
+
+            <p class="mt-5 font-display text-sm font-bold leading-snug text-[#0B0908]">
+              “What must organizations transform?”
+            </p>
+
+            <p class="mt-3 text-xs leading-relaxed text-[#4A433D] sm:text-[13px]">
+              Organizations must replace static job hierarchies with <strong class="font-semibold text-[#0B0908]">skills-based talent architectures</strong>, elevate HR into a <strong class="font-semibold text-[#0B0908]">strategic resilience partner</strong>, and institutionalize a <strong class="font-semibold text-[#0B0908]">continuous learning culture</strong> anchored in change leadership.
+            </p>
+          </div>
+
+          <div class="mt-6 flex items-center justify-between border-t border-black/10 pt-4 font-mono text-[10px] font-bold uppercase tracking-wider text-[#0B0908]/70">
+            <span>Organizational Pillar</span>
+            <span>03 / 03</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Subtle Editorial Motto Line (Echoing Bili Bottom Caption) -->
+      <div class="mt-6 text-center">
+        <p class="font-mono text-[11px] text-[#8F8780]">
+          Technology sets the pace — human capability and organizational agility determine whether we keep up.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       5. EDITORIAL SECTION — INTERACTIVE 21 ACADEMIC SOURCES VAULT
+       (Fixed Initialization Bug: All 21 Drive PDFs & Datasets Render Immediately)
+  ====================================================================== -->
+  <section id="vault-section" class="relative py-14 sm:py-20">
+    <div class="ambient-glow-right pointer-events-none absolute -right-24 top-16 h-[500px] w-[500px] rounded-full blur-3xl"></div>
+
+    <div class="relative z-10 mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
+
+      <!-- Section Header -->
+      <div class="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
+        <div>
+          <span class="bili-kicker-pill">
+            <span class="h-1.5 w-1.5 rounded-full bg-[#F25C19]"></span>
+            <span>SHARED CLOUD BIBLIOGRAPHY &amp; GOOGLE DRIVE REPOSITORY</span>
+          </span>
+          <h2 class="mt-3 text-3xl sm:text-5xl">
+            <span class="bili-heading-light block">VERIFIED EVIDENCE &amp;</span>
+            <span class="bili-heading-bold block">21 ACADEMIC SOURCES VAULT</span>
+          </h2>
+          <p class="mt-3 max-w-2xl text-xs leading-relaxed text-[#D4CCC4] sm:text-sm">
+            Every PDF and dataset is linked directly to the <strong class="text-white">Topic 8 Google Drive folder</strong> so Aymen, Houssam, and Douae can preview or open all 20 PDFs and the OECD dataset instantly.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 self-start lg:self-auto">
+          <a href="https://drive.google.com/drive/folders/1kvAzQ_aC3FmRxItoOIV3Q2RCTECpE1ME" target="_blank" rel="noopener noreferrer"
+             class="bg-ember-pill group inline-flex items-center gap-2.5 rounded-full pl-4 pr-1.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-white shadow-md transition">
+            <span>Open Drive Folder</span>
+            <span class="flex h-6 w-6 items-center justify-center rounded-full bg-white text-[11px] font-bold text-[#F25C19] transition-transform group-hover:rotate-45">↗</span>
+          </a>
+          <div class="inline-flex items-center gap-2 rounded-full border border-white/12 bg-[#13100E] px-4 py-2 font-mono text-xs font-bold text-[#FF7A33]">
+            <span class="h-2 w-2 rounded-full bg-[#F25C19]"></span>
+            <span id="vaultCounter">Showing 21 of 21 sources</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search Input, Part Filters & Topic/PDF Filters -->
+      <div class="bento-dark mt-8 p-4 sm:p-5">
+        <div class="flex flex-col gap-3 lg:flex-row lg:items-center">
+          <!-- Search Bar (autocomplete="off" prevents stale browser autofill filtering on load) -->
+          <div class="relative flex-1">
+            <label for="vaultSearch" class="sr-only">Search 21 academic sources</label>
+            <svg class="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8F8780]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="7" />
+              <path stroke-linecap="round" d="M20 20l-3.5-3.5" />
+            </svg>
+            <input
+              id="vaultSearch"
+              type="text"
+              value=""
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="Search by author (Teece, Kouroukla, Zafarina), keyword (technostress, OECD), or filename..."
+              class="w-full rounded-full border border-white/12 bg-[#0B0908] pl-11 pr-10 py-2.5 text-xs text-white placeholder-[#7A726B] focus:border-[#F25C19] focus:outline-none sm:text-sm"
+            />
+            <button id="vaultClearSearch" type="button" title="Clear search"
+                    class="hidden absolute right-3 top-1/2 -translate-y-1/2 h-6 w-6 items-center justify-center rounded-full bg-white/15 text-xs text-white hover:bg-[#F25C19]">
+              ✕
+            </button>
+          </div>
+
+          <!-- Part Filter Pills -->
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" data-vaultpart="All 20 Sources"
+                    class="vault-filter-btn rounded-full bg-white px-4 py-2 text-[11px] font-bold uppercase tracking-wider text-[#0B0908] transition">
+              All Sources (21)
+            </button>
+            <button type="button" data-vaultpart="Part 1: Aymen"
+                    class="vault-filter-btn rounded-full border border-white/12 bg-[#0B0908] px-4 py-2 text-[11px] font-semibold uppercase tracking-wider text-white/80 hover:border-[#F25C19] hover:text-white transition">
+              Part 1: Aymen
+            </button>
+            <button type="button" data-vaultpart="Part 2: Houssam"
+                    class="vault-filter-btn rounded-full border border-white/12 bg-[#0B0908] px-4 py-2 text-[11px] font-semibold uppercase tracking-wider text-white/80 hover:border-[#F25C19] hover:text-white transition">
+              Part 2: Houssam
+            </button>
+            <button type="button" data-vaultpart="Part 3: Douae"
+                    class="vault-filter-btn rounded-full border border-white/12 bg-[#0B0908] px-4 py-2 text-[11px] font-semibold uppercase tracking-wider text-white/80 hover:border-[#F25C19] hover:text-white transition">
+              Part 3: Douae
+            </button>
+            <button type="button" data-vaultpart="Course Reference"
+                    class="vault-filter-btn rounded-full border border-white/12 bg-[#0B0908] px-4 py-2 text-[11px] font-semibold uppercase tracking-wider text-white/80 hover:border-[#F25C19] hover:text-white transition">
+              Course PDFs
+            </button>
+          </div>
+        </div>
+
+        <!-- Topic & Format Filter Pills -->
+        <div class="mt-3.5 flex flex-wrap items-center gap-2 border-t border-white/10 pt-3.5">
+          <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-[#8F8780]">Topic Filter:</span>
+          <button type="button" data-vaulttopic="All Topics"
+                  class="vault-topic-btn rounded-full bg-[#F25C19] px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wider text-white transition">
+            All Topics
+          </button>
+          <button type="button" data-vaulttopic="AI & Digital Skills"
+                  class="vault-topic-btn rounded-full border border-white/12 bg-[#0B0908] px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-white/80 hover:border-[#F25C19] hover:text-white transition">
+            AI &amp; Digital Skills
+          </button>
+          <button type="button" data-vaulttopic="Reskilling & Technostress"
+                  class="vault-topic-btn rounded-full border border-white/12 bg-[#0B0908] px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-white/80 hover:border-[#F25C19] hover:text-white transition">
+            Reskilling &amp; Technostress
+          </button>
+          <button type="button" data-vaulttopic="HR & Workforce Transformation"
+                  class="vault-topic-btn rounded-full border border-white/12 bg-[#0B0908] px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-white/80 hover:border-[#F25C19] hover:text-white transition">
+            HR &amp; Workforce Transformation
+          </button>
+          <button type="button" data-vaulttopic="Direct PDFs"
+                  class="vault-topic-btn rounded-full border border-[#F25C19]/40 bg-[#F25C19]/15 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wider text-[#FFB074] hover:bg-[#F25C19] hover:text-white transition">
+            Drive PDFs Only (20)
+          </button>
+        </div>
+      </div>
+
+      <!-- 21-Source Bento Cards Grid -->
+      <div id="vaultGrid" class="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2"></div>
+
+      <!-- Empty Search State -->
+      <div id="vaultEmpty" class="hidden bento-dark mt-6 p-12 text-center">
+        <p class="font-display text-lg font-bold text-white">No academic sources matched your search.</p>
+        <p class="mt-1 text-xs text-[#8F8780]">Try clearing your keyword filter or switching back to All Sources.</p>
+        <button id="vaultResetAll" type="button"
+                class="bg-ember-pill mt-4 rounded-full px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white">
+          Show All 21 Sources
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       6. EDITORIAL SECTION — PRESENTATION (16:9) & REPORT DOCUMENT FRAMES
+       (Rounded 24px Obsidian/Orange-Accented Bento Cards)
+  ====================================================================== -->
+  <section id="deliverables-section" class="relative py-14 sm:py-20">
+    <div class="relative z-10 mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
+
+      <!-- Bili Section Header -->
+      <div class="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <span class="bili-kicker-pill">
+            <span class="h-1.5 w-1.5 rounded-full bg-[#F25C19]"></span>
+            <span>TEAM DELIVERABLES SHOWCASE</span>
+          </span>
+          <h2 class="mt-3 text-3xl sm:text-5xl">
+            <span class="bili-heading-light block">SEMINAR SLIDES &amp;</span>
+            <span class="bili-heading-bold block">REPORT DELIVERABLES</span>
+          </h2>
+        </div>
+        <span class="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#8F8780]">
+          16:9 Presentation Frame • Report Document Frame
+        </span>
+      </div>
+
+      <!-- Two Side-by-Side Rounded 24px Obsidian / Orange-Accented Frames -->
+      <div class="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12">
+
+        <!-- LEFT FRAME: 16:9 Presentation Frame -->
+        <div class="flex flex-col lg:col-span-7">
+          <div class="mb-3 flex items-center justify-between px-1">
+            <span class="inline-flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#FF7A33]">
+              <span class="h-2 w-2 rounded-full bg-[#F25C19]"></span>
+              <span>Presentation Frame (16:9)</span>
+            </span>
+            <span class="rounded-full border border-[#F25C19]/35 bg-[#F25C19]/15 px-3 py-0.5 font-mono text-[10px] font-bold text-[#FFB074]">
+              16 : 9
+            </span>
+          </div>
+
+          <div class="relative aspect-video w-full overflow-hidden rounded-[24px] border-2 border-dashed border-[#F25C19]/40 bg-gradient-to-br from-[#16110E] to-[#0B0908] p-6 text-center shadow-2xl flex flex-col items-center justify-center">
+            <iframe id="presentationEmbedIframe" title="16:9 Presentation Frame" class="hidden absolute inset-0 h-full w-full border-0" allowfullscreen></iframe>
+            <div id="presentationEmptyPlaceholder" class="flex max-w-sm flex-col items-center justify-center">
+              <div class="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#F25C19]/40 bg-[#F25C19]/15 text-[#FF7A33]">
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <rect x="2" y="4" width="20" height="14" rx="2" />
+                  <path stroke-linecap="round" d="M8 21h8M12 18v3" />
+                </svg>
+              </div>
+              <p class="mt-3.5 font-display text-sm font-bold uppercase tracking-wider text-white">
+                16:9 Presentation Frame
+              </p>
+              <p class="mt-1 text-xs text-[#8F8780]">
+                Empty 16:9 frame reserved for the seminar presentation slides.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT FRAME: Report Document Frame -->
+        <div class="flex flex-col lg:col-span-5">
+          <div class="mb-3 flex items-center justify-between px-1">
+            <span class="inline-flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#FFB074]">
+              <span class="h-2 w-2 rounded-full bg-[#FF7A33]"></span>
+              <span>Report Document Frame</span>
+            </span>
+            <span class="rounded-full border border-[#F25C19]/35 bg-[#F25C19]/15 px-3 py-0.5 font-mono text-[10px] font-bold text-[#FFB074]">
+              DOCUMENT
+            </span>
+          </div>
+
+          <div class="relative min-h-[320px] flex-1 w-full overflow-hidden rounded-[24px] border-2 border-dashed border-[#F25C19]/40 bg-gradient-to-br from-[#16110E] to-[#0B0908] p-6 text-center shadow-2xl flex flex-col items-center justify-center">
+            <iframe id="reportEmbedIframe" title="Report Document Frame" class="hidden absolute inset-0 h-full w-full border-0"></iframe>
+            <div id="reportEmptyPlaceholder" class="flex max-w-xs flex-col items-center justify-center">
+              <div class="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#F25C19]/40 bg-[#F25C19]/15 text-[#FFB074]">
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M7 3h7l5 5v11a2 2 0 01-2 2H7a2 2 0 01-2-2V5a2 2 0 012-2z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14 3v5h5" />
+                </svg>
+              </div>
+              <p class="mt-3.5 font-display text-sm font-bold uppercase tracking-wider text-white">
+                Report Document Frame
+              </p>
+              <p class="mt-1 text-xs text-[#8F8780]">
+                Empty document frame reserved for the academic report.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       OBSIDIAN FOOTER
+  ====================================================================== -->
+  <footer class="mt-10 border-t border-white/10 bg-[#0B0908] py-9">
+    <div class="mx-auto flex max-w-[1360px] flex-col items-center justify-between gap-4 px-4 text-center sm:flex-row sm:px-6 sm:text-left lg:px-8">
+      <div>
+        <div class="inline-flex items-baseline gap-0.5">
+          <span class="font-display text-lg font-bold tracking-tight text-white">Topic 8</span>
+          <span class="inline-block h-1.5 w-1.5 rounded-full bg-[#F25C19]"></span>
+          <span class="ml-2 font-mono text-[11px] uppercase tracking-wider text-[#8F8780]">• FSJES Aïn Chock • Université Hassan II de Casablanca</span>
+        </div>
+        <p class="mt-1 text-xs text-[#7A726B]">
+          Master Management et Accompagnement du Changement (Cycle d'Excellence) — Digital Skills, Reskilling &amp; Workforce Transformation
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-4 text-xs font-semibold text-white/80">
+        <span>Aymen • Houssam • Douae</span>
+        <span class="text-white/25">•</span>
+        <a href="https://drive.google.com/drive/folders/1kvAzQ_aC3FmRxItoOIV3Q2RCTECpE1ME" target="_blank" rel="noopener noreferrer" class="text-[#F25C19] hover:underline">Topic 8 Drive ↗</a>
+        <span class="text-white/25">•</span>
+        <a href="#home" class="text-[#F25C19] hover:underline">Top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Google Drive Live PDF Preview Modal -->
+  <div id="pdfPreviewModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-4 backdrop-blur-md">
+    <div class="flex h-[88vh] w-full max-w-5xl flex-col overflow-hidden rounded-[24px] border border-[#F25C19]/40 bg-[#0B0908] shadow-2xl">
+      <div class="flex items-center justify-between gap-3 border-b border-white/10 bg-[#13100E] px-5 py-3.5">
+        <div class="min-w-0">
+          <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-[#FF7A33]">Google Drive Live Preview</span>
+          <h3 id="pdfModalTitle" class="truncate font-display text-sm font-bold text-white">Document Preview</h3>
+        </div>
+        <div class="flex shrink-0 items-center gap-2">
+          <a id="pdfModalDriveLink" href="#" target="_blank" rel="noopener noreferrer"
+             class="bg-ember-pill rounded-full px-4 py-2 text-[11px] font-bold uppercase tracking-wider text-white transition">
+            Open in Drive ↗
+          </a>
+          <button id="pdfModalClose" type="button"
+                  class="rounded-full border border-white/20 bg-[#0B0908] px-3.5 py-2 text-xs font-bold text-white hover:border-[#F25C19] hover:text-[#FF7A33]">
+            ✕ Close
+          </button>
+        </div>
+      </div>
+      <iframe id="pdfModalIframe" src="" class="h-full w-full flex-1 border-0 bg-[#161210]" title="PDF Preview"></iframe>
+    </div>
+  </div>
+
+  <!-- Toast Notification Root -->
+  <div id="toastContainer" class="pointer-events-none fixed bottom-5 right-5 z-50 flex flex-col gap-2"></div>
+
+  <!-- =====================================================================
+       APPLICATION JAVASCRIPT (BUG-FIXED VAULT + INTERACTIVE CONTROLS)
+  ====================================================================== -->
+  <script>
+    const BREAKDOWN_PARTS = [
+      {
+        id: "part1",
+        number: "01",
+        lead: "Aymen",
+        duration: "05:00",
+        title: "Part 1 — Digital Skills: Understanding the Changing Skills Landscape",
+        guidingQuestion: "What skills are needed in the digital workplace?",
+        synthesisQuestion: "Which skills are becoming necessary and why?",
+        featured: false,
+        points: [
+          {
+            label: "1.1 What Are Digital Skills",
+            detail: "The foundational ability to access, evaluate, collaborate, and create value using digital technologies and AI-enabled systems across operational workflows.",
+            source: "OECD AI and the Future of Skills, Vol. 1",
+            sourceId: 3
+          },
+          {
+            label: "1.2 Categories of Workplace Skills",
+            detail: "Structured across foundational digital literacy, specialized technical/data analytics capabilities, and transversal cognitive-behavioral competencies.",
+            source: "OECD AIFS Project; BMJ Health & Care Informatics (Vol. 31)",
+            sourceId: 10
+          },
+          {
+            label: "1.3 Technical Skills vs. Human Skills",
+            detail: "As AI automates routine analytical tasks, uniquely human capabilities—critical judgment, complex problem-solving, and ethical reasoning—become decisive complements.",
+            source: "Hoe (2025) — Closing the Digital Skills Gap",
+            sourceId: 6
+          },
+          {
+            label: "1.4 The Digital Skills Gap",
+            detail: "Emerging technologies accelerate the obsolescence half-life of legacy competencies faster than traditional education and episodic hiring can replace them.",
+            source: "McKinsey Global Institute — Skill Shift (2018)",
+            sourceId: 4
+          },
+          {
+            label: "1.5 Evidence and Statistics",
+            detail: "OECD capability assessments and WEF 2025 benchmarks confirm widening task exposure to AI and persistent baseline literacy deficits across sectors.",
+            source: "WEF Future of Jobs (2025); OECD AI Exposure Data (2026)",
+            sourceId: 2
+          }
+        ]
+      },
+      {
+        id: "part2",
+        number: "02",
+        lead: "Houssam",
+        duration: "05:00",
+        title: "Part 2 — Reskilling & Upskilling: Developing Human Capabilities",
+        guidingQuestion: "How can employees acquire the skills they need?",
+        synthesisQuestion: "How can employees develop the required competencies?",
+        featured: true,
+        points: [
+          {
+            label: "2.1 Definition: Reskilling vs. Upskilling",
+            detail: "Upskilling deepens digital proficiency within a current role (augmentation), whereas reskilling trains employees for adjacent roles as legacy tasks are automated.",
+            source: "Teece (2007, SMJ); Hoe (2025)",
+            sourceId: 6
+          },
+          {
+            label: "2.2 Continuous & Lifelong Learning",
+            detail: "Replacing one-off training events with ongoing learning loops embedded into daily work routines to match continuous technological evolution.",
+            source: "Li (2022) — Information Systems Frontiers",
+            sourceId: 7
+          },
+          {
+            label: "2.3 Training & Development Strategies",
+            detail: "Designing modular, role-specific reskilling pathways inside the digital workplace rather than generic, disconnected software tutorials.",
+            source: "Eden et al. (2019) — MIS Quarterly Executive",
+            sourceId: 8
+          },
+          {
+            label: "2.4 Learning Methods & Programmes",
+            detail: "Combining experiential sandbox experimentation, sequenced micro-wins, and peer-coaching networks to build durable technology self-efficacy.",
+            source: "Henderikx & Stoffers (2023); Eden et al. (2019)",
+            sourceId: 8
+          },
+          {
+            label: "2.5 Challenges & Barriers (Technostress)",
+            detail: "Techno-overload, techno-complexity, and job-displacement insecurity trigger burnout and covert resistance unless buffered by psychological safety and well-being.",
+            source: "Zafarina & Nururly (2025); Kuske et al. (2024)",
+            sourceId: 9
+          },
+          {
+            label: "2.6 Evidence and Statistics",
+            detail: "Empirical studies prove structured upskilling significantly improves employee adaptability and performance—provided psychological safety and self-efficacy are active.",
+            source: "Kuske et al. (2024); Kouroukla et al. (2026)",
+            sourceId: 10
+          }
+        ]
+      },
+      {
+        id: "part3",
+        number: "03",
+        lead: "Douae",
+        duration: "05:00",
+        title: "Part 3 — Workforce Transformation: The Organizational Response",
+        guidingQuestion: "What must organizations do to prepare their workforce?",
+        synthesisQuestion: "What must organizations transform?",
+        featured: false,
+        points: [
+          {
+            label: "3.1 Definition of Workforce Transformation",
+            detail: "The systemic realignment of organizational structures, talent architectures, and cultural norms so human capital and digital technologies co-evolve.",
+            source: "Qiao et al. (2024, Systems); Chauhan et al. (2026)",
+            sourceId: 14
+          },
+          {
+            label: "3.2 Skills-Based Workforce Management",
+            detail: "Moving from rigid, static job descriptions to dynamic skill-pool orchestration that fosters employee proactivity, adaptability, and cross-role mobility.",
+            source: "Heriyanto et al. (2026); Doargajudhur et al. (2026)",
+            sourceId: 15
+          },
+          {
+            label: "3.3 Evolving Role of HR",
+            detail: "Transforming HR from an administrative support function into a mature strategic capability architect that mediates change capability into organizational resilience.",
+            source: "Kouroukla, Zervas & Triantari (2026)",
+            sourceId: 11
+          },
+          {
+            label: "3.4 Building a Continuous Learning Culture",
+            detail: "Anchoring digital learning behaviors in leadership coalitions, appraisal incentives, and daily team norms to drive organizational adaptation.",
+            source: "Chauhan et al. (2026); Kusmaryanto & Santoso (2025)",
+            sourceId: 19
+          },
+          {
+            label: "3.5 Preparing for Future Workforce Needs",
+            detail: "Institutionalizing forward-looking competency governance and dynamic capabilities to anticipate future AI and strategic shifts.",
+            source: "Teece (2007); Teng et al. (2026)",
+            sourceId: 12
+          }
+        ]
+      }
+    ];
+
+    const SOURCES_DATA = [
+      {
+        "id": 1,
+        "driveId": "1cRVbPmRVDBkSMdjLgUIR-Y_VKwb1DNVH",
+        "filename": "OECD AI Capability Gap Index_public data.xlsx",
+        "part": "Part 1: Aymen",
+        "topic": "AI & Digital Skills",
+        "type": "Dataset (XLSX)",
+        "size": "232.6 KB",
+        "year": "2026",
+        "authors": "OECD Directorate for Education and Skills",
+        "venue": "OECD Artificial Intelligence Papers No. 59",
+        "title": "OECD AI Exposure Measure — Public Occupation Dataset (879 O*NET Occupations)",
+        "apa": "OECD. (2026). The OECD AI exposure measure: Mapping the OECD AI Capability Indicators to occupations (OECD Artificial Intelligence Papers No. 59) [Dataset]. OECD Publishing. https://doi.org/10.1787/f3da0f0a-en",
+        "takeaway": "Occupation-level AI capability gap estimates across 879 O*NET-SOC occupations under Baseline and +1 Cognitive Scenarios across 9 capability domains.",
+        "url": "https://doi.org/10.1787/f3da0f0a-en",
+        "driveUrl": "https://drive.google.com/file/d/1cRVbPmRVDBkSMdjLgUIR-Y_VKwb1DNVH/view?usp=drivesdk",
+        "drivePreviewUrl": "https://drive.google.com/file/d/1cRVbPmRVDBkSMdjLgUIR-Y_VKwb1DNVH/preview"
+      },
+      {
+        "id": 2,
+        "driveId": "1LcngLASXCKc4H997WEdvyAHMsm4Zdi5l",
+        "filename": "WEF_Future_of_Jobs_Report_2025.pdf",
+        "part": "Part 1: Aymen",
+        "topic": "AI & Digital Skills",
+        "type": "Report (PDF)",
+        "size": "17.74 MB",
+        "year": "2025",
+        "authors": "World Economic Forum",
+        "venue": "WEF Insight Report (January 2025)",
+        "title": "World Economic Forum — Future of Jobs Report 2025",
+        "apa": "World Economic Forum. (2025). Future of jobs report 2025 (Insight Report). World Economic Forum. https://www.weforum.org/publications/the-future-of-jobs-report-2025/",
+        "takeaway": "Global survey of over 1,000 employers plus Morocco Economy Profile showing 94% AI/Big Data exposure versus 63% active reskilling (-14 pp deficit).",
+        "url": "https://www.weforum.org/publications/the-future-of-jobs-report-2025/",
+        "driveUrl": "https://drive.google.com/file/d/1LcngLASXCKc4H997WEdvyAHMsm4Zdi5l/view?usp=drivesdk",
+        "drivePreviewUrl": "https://drive.google.com/file/d/1LcngLASXCKc4H997WEdvyAHMsm4Zdi5l/preview"
+      },
+      {
+        "id": 3,
+        "driveId": "1IABXOo7FU14LQS-S_eADWNC7AUvKAioB",
+        "filename": "5ee71f34-en.pdf",
+        "part": "Part 1: Aymen",
+        "topic": "AI & Digital Skills",
+        "type": "Report (PDF)",
+        "size": "6.49 MB",
+        "year": "2021",
+        "authors": "OECD (Elliott, S., Révai, N., et al.)",
+        "venue": "Educational Research and Innovation, OECD Publishing",
+        "title": "OECD — AI and the Future of Skills, Volume 1: Capabilities and Assessments",
+        "apa": "OECD. (2021). AI and the future of skills, volume 1: Capabilities and assessments (Educational Research and Innovation). OECD Publishing. https://doi.org/10.1787/5ee71f34-en",
+        "takeaway": "Benchmarks AI task capabilities against human literacy, numeracy, and complex problem-solving frameworks to define macro reskilling priorities.",
+        "url": "https://doi.org/10.1787/5ee71f34-en",
+        "driveUrl": "https://drive.google.com/file/d/1IABXOo7FU14LQS-S_eADWNC7AUvKAioB/view?usp=drivesdk",
+        "drivePreviewUrl": "https://drive.google.com/file/d/1IABXOo7FU14LQS-S_eADWNC7AUvKAioB/preview"
+      },
+      {
+        "id": 4,
+        "driveId": "1ug7QWhREFb2aCCIr38-LbU3xjN7HSG9f",
+        "filename": "mgi-skill-shift-automation-and-future-of-the-workforce-may-2018.pdf",
+        "part": "Part 1: Aymen",
+        "topic": "AI & Digital Skills",
+        "type": "Report (PDF)",
+        "size": "1.56 MB",
+        "year": "2018",
+        "authors": "Bughin, J., Hazan, E., Lund, S., Dahlström, P., Wiesinger, A., & Subramaniam, A.",
+        "venue": "McKinsey Global Institute Discussion Paper",
+        "title": "McKinsey Global Institute — Skill Shift: Automation and the Future of the Workforce",
+        "apa": "Bughin, J., Hazan, E., Lund, S., Dahlstrom, P., Wiesinger, A., & Subramaniam, A. (2018). Skill shift: Automation and the future of the workforce (Discussion Paper). McKinsey Global Institute.",
+        "takeaway": "Models 25 workplace skills across the US and 14 European economies (2016–2030), documenting a +55% surge in technological skills and +24% rise in social-emotional demand.",
+        "url": "https://www.mckinsey.com/featured-insights/future-of-work/skill-shift-automation-and-the-future-of-the-workforce",
+        "driveUrl": "https://drive.google.com/file/d/1ug7QWhREFb2aCCIr38-LbU3xjN7HSG9f/view?usp=drivesdk",
+        "drivePreviewUrl": "https://drive.google.com/file/d/1ug7QWhREFb2aCCIr38-LbU3xjN7HSG9f/preview"
+      },
+      {
+        "id": 5,
+        "driveId": "1c_oewTPAHNUXBv3Ui-hrwcUXTNjfTzF3",
+        "filename": "digital_skills_needs_and_opportunities.pdf",
+        "part": "Part 1: Aymen",
+        "topic": "AI & Digital Skills",
+        "type": "Report (PDF)",
+        "size": "833.6 KB",
+        "year": "2022",
+        "authors": "United Nations Development Programme (UNDP)",
+        "venue": "UNDP Research Report",
+        "title": "UNDP — Digital Skills: Needs and Opportunities",
+        "apa": "United Nations Development Programme. (2022). Digital skills: Needs and opportunities. UNDP.",
+        "takeaway": "Enterprise survey showing 83% of employees hold basic ICT skills while only 32% possess specialized digital skills, exposing a major training gap.",
+        "url": "https://www.undp.org/",
+        "driveUrl": "https://drive.google.com/file/d/1c_oewTPAHNUXBv3Ui-hrwcUXTNjfTzF3/view?usp=drivesdk",
+        "drivePreviewUrl": "https://drive.google.com/file/d/1c_oewTPAHNUXBv3Ui-hrwcUXTNjfTzF3/preview"
+      },
+      {
+        "id": 6,
+        "driveId": "1N_Yd0SL2mfJBSZO8Pz7tzJh0sYX6_Yl4",
+        "filename": "Digital transformation and the future of work_ Closing the digita.pdf",
+        "part": "Part 1: Aymen",
+        "topic": "AI & Digital Skills",
+        "type": "Article (PDF)",
+        "size": "321.4 KB",
+        "year": "2025",
+        "authors": "Hoe, S. L.",
+        "venue": "Development and Learning in Organizations, 39(3), 14–17",
+        "title": "Digital Transformation and the Future of Work: Closing the Digital Skills Gap",
+        "apa": "Hoe, S. L. (2025). Digital transformation and the future of work: Closing the digital skills gap. Development and Learning in Organizations, 39(3), 14–17.",
+        "takeaway": "Distinguishes vertical upskilling from horizontal reskilling and outlines multi-stakeholder lifelong learning ecosystems.",
+        "url": "https://ink.library.smu.edu.sg/sis_research/9838",
+        "driveUrl": "https://drive.google.com/file/d/1N_Yd0SL2mfJBSZO8Pz7tzJh0sYX6_Yl4/view?usp=drivesdk",
+        "drivePreviewUrl": "https://drive.google.com/file/d/1N_Yd0SL2mfJBSZO8Pz7tzJh0sYX6_Yl4/preview"
+      },
+      {
+        "id": 7,
+        "driveId": "11hduJAsl5Fms2miEbdhxx8ROG5mjwyWJ",
+        "filename": "10796_2022_Article_10308.pdf",
+        "part": "Part 2: Houssam",
+        "topic": "Reskilling & Technostress",
+        "type": "Article (PDF)",
+        "size": "888.1 KB",
+        "year": "2022",
+        "authors": "Li, L.",
+        "venue": "Information Systems Frontiers, 24, 1–16",
+        "title": "Reskilling and Upskilling the Future-Ready Workforce for Industry 4.0 and Beyond",
+        "apa": "Li, L. (2022). Reskilling and upskilling the future-ready workforce for Industry 4.0 and beyond. Information Systems Frontiers, 1–16. https://doi.org/10.1007/s10796-022-10308-y",
+        "takeaway": "Conceptualizes continuous learning loops, workplace quality circles, and open-loop university credentials for Industry 4.0 readiness.",
+        "url": "https://doi.org/10.1007/s10796-022-10308-y",
+        "driveUrl": "https://drive.google.com/file/d/11hduJAsl5Fms2miEbdhxx8ROG5mjwyWJ/view?usp=drivesdk",
+        "drivePreviewUrl": "https://drive.google.com/file/d/11hduJAsl5Fms2miEbdhxx8ROG5mjwyWJ/preview"
+      },
+      {
+        "id": 8,
+        "driveId": "14qBSdzccwoINgWEmNyR7JDFRPFZdm5f8",
+        "filename": "Digital Transformation Requires Workforce Transformation.pdf",
+        "part": "Part 2: Houssam",
+        "topic": "Reskilling & Technostress",
+        "type": "Article (PDF)",
+        "size": "970.3 KB",
+        "year": "2019",
+        "authors": "Eden, R., Burton-Jones, A., Casey, V., & Draheim, M.",
+        "venue": "MIS Quarterly Executive, 18(1), Article 4, 1–17",
+        "title": "Digital Transformation Requires Workforce Transformation",
+        "apa": "Eden, R., Burton-Jones, A., Casey, V., & Draheim, M. (2019). Digital transformation requires workforce transformation. MIS Quarterly Executive, 18(1), Article 4, 1–17. https://doi.org/10.17705/2msqe.00005",
+        "takeaway": "Three-year longitudinal study of 14,000 hospital staff showing how Flexing, Deepening, and Revitalizing routines plus peer adoption coaches sustain digital change.",
+        "url": "https://aisel.aisnet.org/misqe/vol18/iss1/4/",
+        "driveUrl": "https://drive.google.com/file/d/14qBSdzccwoINgWEmNyR7JDFRPFZdm5f8/view?usp=drivesdk",
+        "drivePreviewUrl": "https://drive.google.com/file/d/14qBSdzccwoINgWEmNyR7JDFRPFZdm5f8/preview"
+      },
+      {
+        "id": 9,
+        "driveId": "1sQqKX--CDGq3vHdPKIjsT-7sa2iZYJlD",
+        "filename": "24.+ID+1149+Rismaramdhani+Zafarina+10021-10033.pdf",
+        "part": "Part 2: Houssam",
+        "topic": "Reskilling & Technostress",
+        "type": "Article (PDF)",
+        "size": "347.8 KB",
+        "year": "2025",
+        "authors": "Zafarina, R., & Nururly, S.",
+        "venue": "Journal of Innovative and Creativity, 5(2), 10021–10033",
+        "title": "The Dark Side of Digital Transformation: Antecedents and Consequences of Technostress",
+        "apa": "Zafarina, R., & Nururly, S. (2025). The dark side of digital transformation: Reviewing the antecedents and consequences of technostress in organizations. Journal of Innovative and Creativity, 5(2), 10021–10033.",
+        "takeaway": "Synthesizes empirical studies on techno-overload, techno-complexity, techno-insecurity, techno-uncertainty, and techno-invasion as psychological barriers during rapid digitization.",
+        "url": "https://joecy.org/index.php/joecy",
+        "driveUrl": "https://drive.google.com/file/d/1sQqKX--CDGq3vHdPKIjsT-7sa2iZYJlD/view?usp=drivesdk",
+        "drivePreviewUrl": "https://drive.google.com/file/d/1sQqKX--CDGq3vHdPKIjsT-7sa2iZYJlD/preview"
+      },
+      {
+        "id": 10,
+        "driveId": "1emdxGjfl6dGt3M5_7M2S1hikiouXK6lo",
+        "filename": "bmjhci-31-1.pdf",
+        "part": "Part 2: Houssam",
+        "topic": "Reskilling & Technostress",
+        "type": "Article (PDF)",
+        "size": "852.5 KB",
+        "year": "2024",
+        "authors": "Kuske, S., Vondeberg, C., Minartz, P., Vöcking, M., et al.",
+        "venue": "BMJ Health & Care Informatics, 31(1), e101048",
+        "title": "Emotional and Psychological Safety in the Context of Digital Transformation",
+        "apa": "Kuske, S., Vondeberg, C., Minartz, P., Vocking, M., Obert, L., Hemming, B., Bleck, C., Znotka, M., Ose, C., & Heinemann, A. (2024). Emotional and psychological safety in the context of digital transformation in healthcare: A mixed-method strategic foresight study. BMJ Health & Care Informatics, 31(1), e101048. https://doi.org/10.1136/bmjhci-2024-101048",
+        "takeaway": "Five-year strategic foresight study proving that digital literacy, equitable access, and human support anchor psychological safety during digital adoption.",
+        "url": "https://doi.org/10.1136/bmjhci-2024-101048",
+        "driveUrl": "https://drive.google.com/file/d/1emdxGjfl6dGt3M5_7M2S1hikiouXK6lo/view?usp=drivesdk",
+        "drivePreviewUrl": "https://drive.google.com/file/d/1emdxGjfl6dGt3M5_7M2S1hikiouXK6lo/preview"
+      },
+      {
+        "id": 11,
+        "driveId": "1-iD2viJ6YREEX2h1ncFAt2_s8p4vsAbh",
+        "filename": "From_Change_Capability_to_Organizational_Resilienc.pdf",
+        "part": "Part 3: Douae",
+        "topic": "HR & Workforce Transformation",
+        "type": "Article (PDF)",
+        "size": "2.24 MB",
+        "year": "2026",
+        "authors": "Kouroukla, M. K., Zervas, I., & Triantari, S.",
+        "venue": "Administrative Sciences, 16(6), 268",
+        "title": "From Change Capability to Organizational Resilience: Digital Upskilling and Digital HR Maturity",
+        "apa": "Kouroukla, M. K., Zervas, I., & Triantari, S. (2026). From change capability to organizational resilience: The role of digital upskilling and digital HR maturity. Administrative Sciences, 16(6), 268. https://doi.org/10.3390/admsci16060268",
+        "takeaway": "PLS-SEM model demonstrating that Digital Upskilling mediates 54.4% of the relationship between Change Capability and Organizational Resilience, amplified by Digital HRM maturity.",
+        "url": "https://doi.org/10.3390/admsci16060268",
+        "driveUrl": "https://drive.google.com/file/d/1-iD2viJ6YREEX2h1ncFAt2_s8p4vsAbh/view?usp=drivesdk",
+        "drivePreviewUrl": "https://drive.google.com/file/d/1-iD2viJ6YREEX2h1ncFAt2_s8p4vsAbh/preview"
+      },
+      {
+        "id": 12,
+        "driveId": "1fidNSQmXxhan4-i6236We4R3TYZrntF0",
+        "filename": "Futech2026-05-02-05-Zixin+Teng.pdf",
+        "part": "Part 3: Douae",
+        "topic": "HR & Workforce Transformation",
+        "type": "Article (PDF)",
+        "size": "751.1 KB",
+        "year": "2026",
+        "authors": "Teng, Z., Sukesi, H., & Purnomo, B. R.",
+        "venue": "Future Technology, 5(2), 49–59",
+        "title": "AI-Powered Organizational Transformation: Digital Mindset, Change Management, and Leadership",
+        "apa": "Teng, Z., Sukesi, H., & Purnomo, B. R. (2026). AI-powered organizational transformation: The role of digital mindset, change management, and cross-cultural leadership in shaping future business strategies. Future Technology, 5(2), 49–59. https://doi.org/10.55670/fpll.futech.5.2.5",
+        "takeaway": "SEM and machine-learning study (N=450 global enterprises) confirming organizational transformation as core mediating hub (R²=0.64) and digital mindset contributing 34.2% to strategic innovation.",
+        "url": "https://doi.org/10.55670/fpll.futech.5.2.5",
+        "driveUrl": "https://drive.google.com/file/d/1fidNSQmXxhan4-i6236We4R3TYZrntF0/view?usp=drivesdk",
+        "drivePreviewUrl": "https://drive.google.com/file/d/1fidNSQmXxhan4-i6236We4R3TYZrntF0/preview"
+      },
+      {
+        "id": 13,
+        "driveId": "1_wz5tszbKIlNfMKs2RpoQae9PBCb1eBa",
+        "filename": "Strategic Management Journal - 2007 - Teece - Explicating dynamic capabilities  the nature and microfoundations of .pdf",
+        "part": "Part 3: Douae",
+        "topic": "HR & Workforce Transformation",
+        "type": "Article (PDF)",
+        "size": "291.4 KB",
+        "year": "2007",
+        "authors": "Teece, D. J.",
+        "venue": "Strategic Management Journal, 28(13), 1319–1350",
+        "title": "Explicating Dynamic Capabilities: The Nature and Microfoundations of Enterprise Performance",
+        "apa": "Teece, D. J. (2007). Explicating dynamic capabilities: The nature and microfoundations of (sustainable) enterprise performance. Strategic Management Journal, 28(13), 1319–1350. https://doi.org/10.1002/smj.640",
+        "takeaway": "Establishes sensing, seizing, and transforming microfoundations required to reconfigure intangible human capabilities and overcome organizational rigidities.",
+        "url": "https://doi.org/10.1002/smj.640",
+        "driveUrl": "https://drive.google.com/file/d/1_wz5tszbKIlNfMKs2RpoQae9PBCb1eBa/view?usp=drivesdk",
+        "drivePreviewUrl": "https://drive.google.com/file/d/1_wz5tszbKIlNfMKs2RpoQae9PBCb1eBa/preview"
+      },
+      {
+        "id": 14,
+        "driveId": "1PkMsWq3-ZJcPFXzFxXNFfz68KqKTytUz",
+        "filename": "systems-12-00457.pdf",
+        "part": "Part 3: Douae",
+        "topic": "HR & Workforce Transformation",
+        "type": "Article (PDF)",
+        "size": "654.5 KB",
+        "year": "2024",
+        "authors": "Qiao, G., Li, Y., & Hong, A.",
+        "venue": "Systems, 12(11), 457",
+        "title": "The Strategic Role of Digital Transformation: Leveraging Digital Leadership",
+        "apa": "Qiao, G., Li, Y., & Hong, A. (2024). The strategic role of digital transformation: Leveraging digital leadership to enhance employee performance and organizational commitment in the digital era. Systems, 12(11), 457. https://doi.org/10.3390/systems12110457",
+        "takeaway": "Structural equation model (N=579) showing digital transformation mediates digital leadership into organizational commitment (β=0.574) and employee performance (β=0.591).",
+        "url": "https://doi.org/10.3390/systems12110457",
+        "driveUrl": "https://drive.google.com/file/d/1PkMsWq3-ZJcPFXzFxXNFfz68KqKTytUz/view?usp=drivesdk",
+        "drivePreviewUrl": "https://drive.google.com/file/d/1PkMsWq3-ZJcPFXzFxXNFfz68KqKTytUz/preview"
+      },
+      {
+        "id": 15,
+        "driveId": "1KW3bSdYcEwP-oKcAnV3Rd4dck9CnRSZz",
+        "filename": "1316Heriyanto.pdf",
+        "part": "Part 3: Douae",
+        "topic": "HR & Workforce Transformation",
+        "type": "Article (PDF)",
+        "size": "860.2 KB",
+        "year": "2026",
+        "authors": "Heriyanto, Nadia, F. N. D., & Supriharyanti, E.",
+        "venue": "IJEBAS Journal, 6(3), 1316–1328",
+        "title": "Analysis of Digital Transformation as a Driver of Workforce Agility: A Systematic Review",
+        "apa": "Heriyanto, Nadia, F. N. D., & Supriharyanti, E. (2026). Analysis of digital transformation as a driver of workforce agility: A systematic review from a talent management perspective. IJEBAS, 6(3), 1316–1328.",
+        "takeaway": "PRISMA systematic literature review showing strategic talent management mediates digital transformation into cognitive, behavioral, and collaborative workforce agility.",
+        "url": "https://radjapublika.com/index.php/IJEBAS",
+        "driveUrl": "https://drive.google.com/file/d/1KW3bSdYcEwP-oKcAnV3Rd4dck9CnRSZz/view?usp=drivesdk",
+        "drivePreviewUrl": "https://drive.google.com/file/d/1KW3bSdYcEwP-oKcAnV3Rd4dck9CnRSZz/preview"
+      },
+      {
+        "id": 16,
+        "driveId": "1bS4pTFvwXcVpSE4n1lZTrnGj3XhmqR8H",
+        "filename": "joepp-09-2026-981en.pdf",
+        "part": "Part 3: Douae",
+        "topic": "HR & Workforce Transformation",
+        "type": "Article (PDF)",
+        "size": "2.75 MB",
+        "year": "2026",
+        "authors": "Doargajudhur, M., Dutot, V., Sawang, S., & Rughoobur-Seetah, S.",
+        "venue": "Journal of Organizational Effectiveness: People and Performance, 13(5), 957–967",
+        "title": "Artificial Intelligence, Remote Work, Digital Transformation, and HRM Practices",
+        "apa": "Doargajudhur, M., Dutot, V., Sawang, S., & Rughoobur-Seetah, S. (2026). Guest editorial: Artificial intelligence, remote work, digital transformation, human resource management practices: Rethinking organisational effectiveness. Journal of Organizational Effectiveness: People and Performance, 13(5), 957–967. https://doi.org/10.1108/JOEPP-09-2026-981",
+        "takeaway": "Synthesizes 14 international studies across 12 countries on human-AI fusion competencies, HR governance alignment, and employee wellbeing.",
+        "url": "https://doi.org/10.1108/JOEPP-09-2026-981",
+        "driveUrl": "https://drive.google.com/file/d/1bS4pTFvwXcVpSE4n1lZTrnGj3XhmqR8H/view?usp=drivesdk",
+        "drivePreviewUrl": "https://drive.google.com/file/d/1bS4pTFvwXcVpSE4n1lZTrnGj3XhmqR8H/preview"
+      },
+      {
+        "id": 17,
+        "driveId": "1cb-eiyBytzmrIAZhqhRW7FgGDm7uJhiY",
+        "filename": "fpsyg-14-1147002.pdf",
+        "part": "Part 3: Douae",
+        "topic": "HR & Workforce Transformation",
+        "type": "Article (PDF)",
+        "size": "965.5 KB",
+        "year": "2023",
+        "authors": "Henderikx, M., & Stoffers, J.",
+        "venue": "Frontiers in Psychology, 14, 1147002",
+        "title": "Digital Transformation and Middle Managers' Leadership Skills and Behavior",
+        "apa": "Henderikx, M., & Stoffers, J. (2023). Digital transformation and middle managers' leadership skills and behavior: A group concept mapping approach. Frontiers in Psychology, 14, 1147002. https://doi.org/10.3389/fpsyg.2023.1147002",
+        "takeaway": "Group concept mapping study demonstrating that soft skills, integrity, trust, and people-oriented empowerment outweigh technical tool expertise during digital change.",
+        "url": "https://doi.org/10.3389/fpsyg.2023.1147002",
+        "driveUrl": "https://drive.google.com/file/d/1cb-eiyBytzmrIAZhqhRW7FgGDm7uJhiY/view?usp=drivesdk",
+        "drivePreviewUrl": "https://drive.google.com/file/d/1cb-eiyBytzmrIAZhqhRW7FgGDm7uJhiY/preview"
+      },
+      {
+        "id": 18,
+        "driveId": "1bvdV61L2B_n1IwDMsOC58fE2uJW_S6hk",
+        "filename": "A scoping review of middle managers in the digital transformation era in public sector organizations  are they still needed .pdf",
+        "part": "Part 3: Douae",
+        "topic": "HR & Workforce Transformation",
+        "type": "Article (PDF)",
+        "size": "3.16 MB",
+        "year": "2025",
+        "authors": "Kusmaryanto, S., & Santoso, C. B.",
+        "venue": "Cogent Business & Management, 12(1), 2461734",
+        "title": "Middle Managers in the Digital Transformation Era in Public Sector Organizations",
+        "apa": "Kusmaryanto, S., & Santoso, C. B. (2025). A scoping review of middle managers in the digital transformation era in public sector organizations: Are they still needed? Cogent Business & Management, 12(1), 2461734. https://doi.org/10.1080/23311975.2025.2461734",
+        "takeaway": "PRISMA scoping review (33 studies) documenting how middle managers bridge strategic digital agendas into daily frontline routines.",
+        "url": "https://doi.org/10.1080/23311975.2025.2461734",
+        "driveUrl": "https://drive.google.com/file/d/1bvdV61L2B_n1IwDMsOC58fE2uJW_S6hk/view?usp=drivesdk",
+        "drivePreviewUrl": "https://drive.google.com/file/d/1bvdV61L2B_n1IwDMsOC58fE2uJW_S6hk/preview"
+      },
+      {
+        "id": 19,
+        "driveId": "1oTH2RO8jdxAZk5ZblyTzilnFvsV3JFYi",
+        "filename": "3.11.pdf",
+        "part": "Part 3: Douae",
+        "topic": "HR & Workforce Transformation",
+        "type": "Article (PDF)",
+        "size": "397.7 KB",
+        "year": "2026",
+        "authors": "Chauhan, P. K., Kaur, P., Amshupali, V., Singh, P., Tariq, M. H., & Vijayalakshmi, A. S.",
+        "venue": "The Journal of African Development, 7(1), 516–522",
+        "title": "Digital Transformation and Change Management: A Study of Organizational Adaptation",
+        "apa": "Chauhan, P. K., Kaur, P., Amshupali, V., Singh, P., Tariq, M. H., & Vijayalakshmi, A. S. (2026). Digital transformation and change management: A study of organizational adaptation. The Journal of African Development, 7(1), 516–522.",
+        "takeaway": "Shows that continuous-learning organizational culture, leadership commitment, and stakeholder engagement outweigh technical infrastructure alone in driving successful adaptation.",
+        "url": "https://www.afea-jad.com/",
+        "driveUrl": "https://drive.google.com/file/d/1oTH2RO8jdxAZk5ZblyTzilnFvsV3JFYi/view?usp=drivesdk",
+        "drivePreviewUrl": "https://drive.google.com/file/d/1oTH2RO8jdxAZk5ZblyTzilnFvsV3JFYi/preview"
+      },
+      {
+        "id": 20,
+        "driveId": "1fc5ugQrguzBLfqedFvDd1YCyx48zNheB",
+        "filename": "Guidelines and Requirements.pdf",
+        "part": "Course Reference",
+        "topic": "AI & Digital Skills",
+        "type": "Guideline (PDF)",
+        "size": "126.2 KB",
+        "year": "2026",
+        "authors": "FSJES Aïn Chock — Université Hassan II de Casablanca",
+        "venue": "Master MAC English Module Guidelines",
+        "title": "English Module — Group Presentation & Academic Report Guidelines",
+        "apa": "FSJES Aïn Chock — Université Hassan II de Casablanca. (2026). English Module: Group Presentation and Academic Paper Guidelines and Requirements.",
+        "takeaway": "Official seminar specifications: 3-student group format, 15-minute oral presentation (5 minutes per speaker) in English, and formal academic research paper.",
+        "url": "https://drive.google.com/file/d/1fc5ugQrguzBLfqedFvDd1YCyx48zNheB/view?usp=drivesdk",
+        "driveUrl": "https://drive.google.com/file/d/1fc5ugQrguzBLfqedFvDd1YCyx48zNheB/view?usp=drivesdk",
+        "drivePreviewUrl": "https://drive.google.com/file/d/1fc5ugQrguzBLfqedFvDd1YCyx48zNheB/preview"
+      },
+      {
+        "id": 21,
+        "driveId": "1rV8BJSDDGvYoPL9nJ2kvYnOa3Tfx3dAY",
+        "filename": "Topics.pdf",
+        "part": "Course Reference",
+        "topic": "AI & Digital Skills",
+        "type": "Syllabus (PDF)",
+        "size": "117.8 KB",
+        "year": "2026",
+        "authors": "FSJES Aïn Chock — Université Hassan II de Casablanca",
+        "venue": "Master MAC English Module Schedule",
+        "title": "English Module — Group Presentation Topics and Schedule (Topic 08)",
+        "apa": "FSJES Aïn Chock — Université Hassan II de Casablanca. (2026). English Module: Group Presentation Topics and Schedule.",
+        "takeaway": "Official topic allocation schedule positioning Topic 08 (Digital Skills, Reskilling and Workforce Transformation) under Class 8: Human Capital and the Management of Technological Change.",
+        "url": "https://drive.google.com/file/d/1rV8BJSDDGvYoPL9nJ2kvYnOa3Tfx3dAY/view?usp=drivesdk",
+        "driveUrl": "https://drive.google.com/file/d/1rV8BJSDDGvYoPL9nJ2kvYnOa3Tfx3dAY/view?usp=drivesdk",
+        "drivePreviewUrl": "https://drive.google.com/file/d/1rV8BJSDDGvYoPL9nJ2kvYnOa3Tfx3dAY/preview"
+      }
+    ];
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function triggerToast(message) {
+      const root = document.getElementById("toastContainer");
+      if (!root) return;
+      const toast = document.createElement("div");
+      toast.className = "rounded-full border border-[#F25C19]/50 bg-[#13100E]/95 px-5 py-2.5 text-xs font-semibold text-white shadow-2xl backdrop-blur-md transition-all";
+      toast.textContent = message;
+      root.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.transform = "translateY(8px)";
+        setTimeout(() => toast.remove(), 260);
+      }, 2600);
+    }
+
+    function openPdfPreviewModal(title, previewUrl, driveUrl) {
+      const modal = document.getElementById("pdfPreviewModal");
+      document.getElementById("pdfModalTitle").textContent = title;
+      document.getElementById("pdfModalIframe").src = previewUrl;
+      document.getElementById("pdfModalDriveLink").href = driveUrl;
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function previewSourceById(sourceId) {
+      const src = SOURCES_DATA.find((s) => s.id === sourceId);
+      if (!src) return;
+      openPdfPreviewModal(src.title, src.drivePreviewUrl, src.driveUrl);
+    }
+
+    function copyApaCitation(id) {
+      const src = SOURCES_DATA.find((s) => s.id === id);
+      if (!src) return;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(src.apa).catch(() => {});
+      }
+      triggerToast("Copied APA citation for #" + String(id).padStart(2, "0"));
+    }
+
+    // 1. Portrait Cards Click -> Smooth Scroll to Plan Section & Filter
+    document.querySelectorAll(".portrait-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        const part = card.dataset.portrait;
+        document.querySelectorAll(".portrait-bar").forEach((b) => {
+          b.classList.remove("opacity-100");
+          b.classList.add("opacity-0");
+        });
+        const bar = card.querySelector(".portrait-bar");
+        if (bar) {
+          bar.classList.remove("opacity-0");
+          bar.classList.add("opacity-100");
+        }
+        filterPlanCards(part);
+        const planSec = document.getElementById("plan-section");
+        if (planSec) planSec.scrollIntoView({ behavior: "smooth" });
+      });
+    });
+
+    // 2. Plan Section Filter Pills
+    function filterPlanCards(filter) {
+      document.querySelectorAll(".plan-pill").forEach((btn) => {
+        const active = btn.dataset.planfilter === filter;
+        btn.className = active
+          ? "plan-pill rounded-full bg-white px-4 py-2 text-[11px] font-bold uppercase tracking-wider text-[#0B0908] shadow-sm transition"
+          : "plan-pill rounded-full border border-white/12 bg-[#13100E] px-4 py-2 text-[11px] font-semibold uppercase tracking-wider text-white/80 hover:border-[#F25C19] hover:text-white transition";
+      });
+      const cards = document.querySelectorAll("[data-plancard]");
+      const container = document.getElementById("planCardsContainer");
+      if (!container) return;
+      if (filter === "all") {
+        container.className = "mt-8 grid grid-cols-1 gap-6 lg:grid-cols-3";
+        cards.forEach((c) => c.classList.remove("hidden"));
+      } else {
+        container.className = "mt-8 grid grid-cols-1 gap-6 max-w-3xl mx-auto";
+        cards.forEach((c) => {
+          if (c.dataset.plancard === filter) c.classList.remove("hidden");
+          else c.classList.add("hidden");
+        });
+      }
+    }
+
+    document.querySelectorAll(".plan-pill").forEach((btn) => {
+      btn.addEventListener("click", () => filterPlanCards(btn.dataset.planfilter));
+    });
+
+    // 3. Analytical Breakdown Renderer (Bili Dark Bento Style)
+    let activePartTab = "all";
+    function renderAnalyticalCards() {
+      const container = document.getElementById("analyticalContainer");
+      if (!container) return;
+      const items = activePartTab === "all"
+        ? BREAKDOWN_PARTS
+        : BREAKDOWN_PARTS.filter((d) => d.id === activePartTab);
+
+      container.innerHTML = items.map((part) => `
+        <div class="bento-dark overflow-hidden">
+          <div class="grid grid-cols-1 lg:grid-cols-12">
+            <div class="flex flex-col justify-between border-b border-white/10 bg-[#0F0C0A] p-6 sm:p-8 lg:col-span-4 lg:border-b-0 lg:border-r">
+              <div>
+                <div class="flex items-center justify-between">
+                  <span class="inline-block rounded-full border border-[#F25C19]/35 bg-[#F25C19]/15 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-[#FF7A33]">
+                    ${escapeHtml(part.lead)} • ${escapeHtml(part.duration)}
+                  </span>
+                  <span class="flex h-9 w-9 items-center justify-center rounded-full bg-[#F25C19] font-display text-xs font-bold text-white shadow-sm">
+                    ${escapeHtml(part.number)}
+                  </span>
+                </div>
+                <h3 class="mt-4 font-display text-xl font-bold tracking-tight text-white">
+                  ${escapeHtml(part.title)}
+                </h3>
+                <div class="mt-5 rounded-2xl border border-white/10 bg-[#161210] p-4">
+                  <span class="block font-mono text-[10px] font-semibold uppercase tracking-wider text-[#8F8780]">Guiding Question</span>
+                  <p class="mt-1 text-sm font-semibold text-white">“${escapeHtml(part.guidingQuestion)}”</p>
+                </div>
+              </div>
+              <div class="mt-6 border-t border-white/10 pt-4">
+                <span class="block font-mono text-[10px] font-bold uppercase tracking-wider text-[#FF7A33]">Synthesis Question</span>
+                <p class="mt-1 text-sm font-bold text-white">“${escapeHtml(part.synthesisQuestion)}”</p>
+              </div>
+            </div>
+            <div class="p-6 sm:p-8 lg:col-span-8">
+              <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                ${part.points.map((pt) => `
+                  <div class="flex flex-col justify-between rounded-2xl border border-white/10 bg-[#0B0908]/85 p-4 transition hover:border-[#F25C19]/50">
+                    <div>
+                      <span class="block font-display text-xs font-bold uppercase tracking-wide text-[#FF7A33] sm:text-[13px]">
+                        ${escapeHtml(pt.label)}
+                      </span>
+                      <p class="mt-1.5 text-xs leading-relaxed text-[#D4CCC4]">${escapeHtml(pt.detail)}</p>
+                    </div>
+                    <button type="button" onclick="previewSourceById(${pt.sourceId})"
+                            title="Preview linked Google Drive PDF"
+                            class="mt-3 inline-flex items-center justify-between gap-2 rounded-full border border-white/12 bg-[#161210] px-3.5 py-1.5 text-left font-mono text-[10px] font-semibold text-white/85 transition hover:border-[#F25C19] hover:bg-[#F25C19]/15 hover:text-white">
+                      <span class="truncate">${escapeHtml(pt.source)}</span>
+                      <span class="shrink-0 font-bold text-[#F25C19]">PDF ↗</span>
+                    </button>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    document.querySelectorAll(".part-tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activePartTab = btn.dataset.parttab;
+        document.querySelectorAll(".part-tab-btn").forEach((b) => {
+          const active = b.dataset.parttab === activePartTab;
+          b.className = active
+            ? "part-tab-btn rounded-full bg-white px-4 py-2 text-[11px] font-bold uppercase tracking-wider text-[#0B0908] shadow-sm transition"
+            : "part-tab-btn rounded-full border border-white/12 bg-[#13100E] px-4 py-2 text-[11px] font-semibold uppercase tracking-wider text-white/80 hover:border-[#F25C19] hover:text-white transition";
+        });
+        renderAnalyticalCards();
+      });
+    });
+
+    // 4. Google Drive 21-Source Academic & PDF Vault Renderer (Guaranteed Immediate Render)
+    let activeVaultPart = "All 20 Sources";
+    let activeVaultTopic = "All Topics";
+    let vaultQuery = "";
+
+    const vaultGrid = document.getElementById("vaultGrid");
+    const vaultCounter = document.getElementById("vaultCounter");
+    const vaultEmpty = document.getElementById("vaultEmpty");
+    const vaultSearch = document.getElementById("vaultSearch");
+    const vaultClearSearch = document.getElementById("vaultClearSearch");
+
+    const pdfModalCloseBtn = document.getElementById("pdfModalClose");
+    if (pdfModalCloseBtn) {
+      pdfModalCloseBtn.addEventListener("click", () => {
+        const modal = document.getElementById("pdfPreviewModal");
+        document.getElementById("pdfModalIframe").src = "";
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      });
+    }
+
+    const pdfPreviewModalEl = document.getElementById("pdfPreviewModal");
+    if (pdfPreviewModalEl) {
+      pdfPreviewModalEl.addEventListener("click", (e) => {
+        if (e.target.id === "pdfPreviewModal") {
+          document.getElementById("pdfModalClose").click();
+        }
+      });
+    }
+
+    function renderVault() {
+      if (!vaultGrid || !vaultCounter || !vaultEmpty) return;
+      const q = (vaultQuery || "").trim().toLowerCase();
+
+      const results = SOURCES_DATA.filter((src) => {
+        const partOk = activeVaultPart === "All 20 Sources" || src.part === activeVaultPart;
+        let topicOk = true;
+        if (activeVaultTopic === "Direct PDFs") {
+          topicOk = String(src.filename || "").toLowerCase().endsWith(".pdf");
+        } else if (activeVaultTopic !== "All Topics") {
+          topicOk = src.topic === activeVaultTopic;
+        }
+        const searchOk = !q || [
+          src.title,
+          src.authors,
+          src.venue,
+          src.part,
+          src.topic,
+          src.takeaway,
+          src.filename || "",
+          String(src.year)
+        ].some((field) => String(field).toLowerCase().includes(q));
+
+        return partOk && topicOk && searchOk;
+      });
+
+      vaultCounter.textContent = "Showing " + results.length + " of " + SOURCES_DATA.length + " sources";
+
+      if (results.length === 0) {
+        vaultGrid.innerHTML = "";
+        vaultEmpty.classList.remove("hidden");
+        return;
+      }
+      vaultEmpty.classList.add("hidden");
+
+      vaultGrid.innerHTML = results.map((src) => {
+        const isPdf = String(src.filename || "").toLowerCase().endsWith(".pdf");
+        return `
+        <article class="bento-dark flex flex-col justify-between p-5 sm:p-6">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="rounded-full border border-[#F25C19]/35 bg-[#F25C19]/15 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-[#FF7A33]">
+                  ${escapeHtml(src.part)}
+                </span>
+                <span class="rounded-full border border-white/12 bg-[#0B0908] px-2.5 py-1 font-mono text-[10px] font-semibold text-white/80">
+                  ${escapeHtml(src.type)} • ${escapeHtml(src.size)}
+                </span>
+              </div>
+              <span class="font-mono text-[11px] font-bold text-[#8F8780]">#${String(src.id).padStart(2, "0")} • ${escapeHtml(src.year)}</span>
+            </div>
+
+            <h3 class="mt-3.5 font-display text-base font-bold leading-snug text-white sm:text-[17px]">
+              ${escapeHtml(src.title)}
+            </h3>
+            <p class="mt-1 text-xs font-semibold text-[#FFB074]">
+              ${escapeHtml(src.authors)} <span class="text-white/25">•</span> <span class="text-[#A89F96]">${escapeHtml(src.venue)}</span>
+            </p>
+            <p class="mt-2.5 text-xs leading-relaxed text-[#D4CCC4]">
+              ${escapeHtml(src.takeaway)}
+            </p>
+          </div>
+
+          <div class="mt-4 flex flex-wrap items-center gap-2 border-t border-white/10 pt-3.5">
+            <a href="${escapeHtml(src.driveUrl)}" target="_blank" rel="noopener noreferrer"
+               class="bg-ember-pill inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-[11px] font-bold uppercase tracking-wider text-white transition">
+              <span>${isPdf ? "Open PDF ↗" : "Open Dataset ↗"}</span>
+            </a>
+            <button type="button"
+                    onclick="previewSourceById(${src.id})"
+                    class="inline-flex items-center gap-1 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wider text-white transition hover:bg-white hover:text-[#0B0908]">
+              <span>Preview</span>
+            </button>
+            <a href="${escapeHtml(src.url)}" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-1 rounded-full border border-white/12 bg-[#0B0908] px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-white/80 transition hover:border-white/35 hover:text-white">
+              <span>DOI / Web ↗</span>
+            </a>
+            <button type="button"
+                    onclick="copyApaCitation(${src.id})"
+                    class="ml-auto inline-flex items-center gap-1 rounded-full border border-white/12 bg-[#0B0908] px-3 py-1.5 font-mono text-[10px] font-bold uppercase text-[#A89F96] transition hover:border-[#F25C19] hover:text-[#FF7A33]">
+              Copy APA
+            </button>
+          </div>
+        </article>
+      `;
+      }).join("");
+    }
+
+    document.querySelectorAll(".vault-filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeVaultPart = btn.dataset.vaultpart;
+        document.querySelectorAll(".vault-filter-btn").forEach((b) => {
+          const active = b.dataset.vaultpart === activeVaultPart;
+          b.className = active
+            ? "vault-filter-btn rounded-full bg-white px-4 py-2 text-[11px] font-bold uppercase tracking-wider text-[#0B0908] transition"
+            : "vault-filter-btn rounded-full border border-white/12 bg-[#0B0908] px-4 py-2 text-[11px] font-semibold uppercase tracking-wider text-white/80 hover:border-[#F25C19] hover:text-white transition";
+        });
+        renderVault();
+      });
+    });
+
+    document.querySelectorAll(".vault-topic-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeVaultTopic = btn.dataset.vaulttopic;
+        document.querySelectorAll(".vault-topic-btn").forEach((b) => {
+          const active = b.dataset.vaulttopic === activeVaultTopic;
+          const isPdfPill = b.dataset.vaulttopic === "Direct PDFs";
+          if (active) {
+            b.className = "vault-topic-btn rounded-full bg-[#F25C19] px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wider text-white transition";
+          } else if (isPdfPill) {
+            b.className = "vault-topic-btn rounded-full border border-[#F25C19]/40 bg-[#F25C19]/15 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wider text-[#FFB074] hover:bg-[#F25C19] hover:text-white transition";
+          } else {
+            b.className = "vault-topic-btn rounded-full border border-white/12 bg-[#0B0908] px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-white/80 hover:border-[#F25C19] hover:text-white transition";
+          }
+        });
+        renderVault();
+      });
+    });
+
+    if (vaultSearch) {
+      vaultSearch.addEventListener("input", (e) => {
+        vaultQuery = e.target.value;
+        if (vaultClearSearch) {
+          vaultClearSearch.classList.toggle("hidden", vaultQuery.length === 0);
+          vaultClearSearch.classList.toggle("flex", vaultQuery.length > 0);
+        }
+        renderVault();
+      });
+    }
+
+    if (vaultClearSearch) {
+      vaultClearSearch.addEventListener("click", () => {
+        vaultQuery = "";
+        if (vaultSearch) vaultSearch.value = "";
+        vaultClearSearch.classList.add("hidden");
+        vaultClearSearch.classList.remove("flex");
+        renderVault();
+      });
+    }
+
+    const vaultResetAllBtn = document.getElementById("vaultResetAll");
+    if (vaultResetAllBtn) {
+      vaultResetAllBtn.addEventListener("click", () => {
+        vaultQuery = "";
+        if (vaultSearch) vaultSearch.value = "";
+        if (vaultClearSearch) {
+          vaultClearSearch.classList.add("hidden");
+          vaultClearSearch.classList.remove("flex");
+        }
+        activeVaultPart = "All 20 Sources";
+        activeVaultTopic = "All Topics";
+        document.querySelectorAll(".vault-filter-btn").forEach((b, idx) => {
+          b.className = idx === 0
+            ? "vault-filter-btn rounded-full bg-white px-4 py-2 text-[11px] font-bold uppercase tracking-wider text-[#0B0908] transition"
+            : "vault-filter-btn rounded-full border border-white/12 bg-[#0B0908] px-4 py-2 text-[11px] font-semibold uppercase tracking-wider text-white/80 hover:border-[#F25C19] hover:text-white transition";
+        });
+        document.querySelectorAll(".vault-topic-btn").forEach((b, idx) => {
+          const isPdfPill = b.dataset.vaulttopic === "Direct PDFs";
+          if (idx === 0) {
+            b.className = "vault-topic-btn rounded-full bg-[#F25C19] px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wider text-white transition";
+          } else if (isPdfPill) {
+            b.className = "vault-topic-btn rounded-full border border-[#F25C19]/40 bg-[#F25C19]/15 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wider text-[#FFB074] hover:bg-[#F25C19] hover:text-white transition";
+          } else {
+            b.className = "vault-topic-btn rounded-full border border-white/12 bg-[#0B0908] px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-white/80 hover:border-[#F25C19] hover:text-white transition";
+          }
+        });
+        renderVault();
+      });
+    }
+
+    // 5. Navbar Search Focus & Mobile Menu
+    const navSearchBtn = document.getElementById("navSearchBtn");
+    if (navSearchBtn) {
+      navSearchBtn.addEventListener("click", () => {
+        const vaultSec = document.getElementById("vault-section");
+        if (vaultSec) vaultSec.scrollIntoView({ behavior: "smooth" });
+        setTimeout(() => {
+          if (vaultSearch) vaultSearch.focus();
+        }, 420);
+      });
+    }
+
+
+    // 6. Floating Pill Navbar Scroll Behavior & Active Section Highlight
+    const floatingPillNav = document.getElementById("floatingPillNav");
+    const sectionIds = ["home", "plan-section", "breakdown-section", "synthesis-section", "vault-section", "deliverables-section"];
+    window.addEventListener("scroll", () => {
+      if (floatingPillNav) {
+        if (window.scrollY > 120) {
+          floatingPillNav.classList.add("floating-nav-stuck");
+        } else {
+          floatingPillNav.classList.remove("floating-nav-stuck");
+        }
+      }
+
+      let current = "home";
+      for (const id of sectionIds) {
+        const el = document.getElementById(id);
+        if (el && window.scrollY >= el.offsetTop - 180) {
+          current = id;
+        }
+      }
+      document.querySelectorAll(".nav-link").forEach((link) => {
+        const active = link.dataset.navlink === current;
+        if (active) {
+          link.className = "nav-link rounded-full bg-white px-4 py-1.5 text-xs font-semibold text-[#0B0908] shadow-sm transition";
+        } else {
+          link.className = "nav-link rounded-full px-4 py-1.5 text-xs font-medium text-white/80 hover:bg-white/10 hover:text-white transition";
+        }
+      });
+    });
+
+    // 7. Guaranteed Clean Initialization on Load & Back/Forward Cache Restore
+    function initializePage() {
+      vaultQuery = "";
+      activeVaultPart = "All 20 Sources";
+      activeVaultTopic = "All Topics";
+      if (vaultSearch) {
+        vaultSearch.value = "";
+      }
+      if (vaultClearSearch) {
+        vaultClearSearch.classList.add("hidden");
+        vaultClearSearch.classList.remove("flex");
+      }
+      renderAnalyticalCards();
+      renderVault();
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initializePage);
+    } else {
+      initializePage();
+    }
+    window.addEventListener("pageshow", initializePage);
+  </script>
+</body>
+</html>
